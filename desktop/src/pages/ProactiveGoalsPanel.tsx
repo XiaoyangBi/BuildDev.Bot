@@ -1,0 +1,262 @@
+import type { Attention } from '../../shared/attention'
+/**
+ * [INPUT]: 依赖 Host 的 proactive RPC、React Query 与记忆页 UI 原语
+ * [OUTPUT]: 导出 ProactiveGoalsPanel，管理持久目标、观测有效期与只读提醒策略
+ * [POS]: 记忆页的主动目标工作区；用户提供带来源观测，Host 只按确定性规则提醒
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
+import { ui } from '../appearance'
+import { useEffect, useRef, useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { BellRing, Plus, ShieldCheck } from 'lucide-react'
+import { Empty, ErrorBox, StatusBadge } from '../components/Primitives'
+import { rpc } from '../rpc'
+import type { ProactiveDecision, ProactiveGoal } from '../types'
+
+interface ProactiveData {
+  goals: ProactiveGoal[]
+  decisions: ProactiveDecision[]
+}
+
+const operators = () => [
+  ['gte', ui("达到或超过", "At least")],
+  ['gt', ui("高于", "Above")],
+  ['lte', ui("不超过", "At most")],
+  ['lt', ui("低于", "Below")],
+  ['eq', ui("等于", "Equals")],
+] as const
+
+const decisionLabels = (): Record<string, string> => ({
+  gap_detected: ui("触发只读提醒", "Alert triggered"),
+  target_met: ui("目标已满足", "Goal met"),
+  stale_observation: ui("观测已过期", "Observation expired"),
+  quiet_hours: ui("处于静默时段", "Quiet hours"),
+  daily_limit: ui("达到每日上限", "Daily limit reached"),
+  cooldown: ui("仍在冷却期", "Cooldown active"),
+  invalid_notification_policy: ui("提醒策略无效", "Invalid notification policy"),
+})
+
+function goalRule(goal: ProactiveGoal): string {
+  const operator = operators().find(([key]) => key === goal.rule.operator)?.[1] || goal.rule.operator
+  return `${goal.observation_key} ${operator} ${goal.rule.target}${goal.rule.unit ? ` ${goal.rule.unit}` : ''}`
+}
+
+export function ProactiveGoalsPanel({target,openChat}:{target?:Attention;openChat(id:string):void}) {
+  const client = useQueryClient()
+  const query = useQuery({
+    queryKey: ['proactive'],
+    queryFn: () => rpc.call<ProactiveData>('proactive.list', {}),
+    refetchInterval: 30000,
+  })
+  const lastTarget = useRef<Attention>()
+  useEffect(() => {
+    if (!target || !query.data || lastTarget.current === target) return
+    const card = document.getElementById('metric-goal-' + target.id)
+    if (card) {lastTarget.current = target; card.focus({preventScroll:true}); card.scrollIntoView({block:'center'})}
+  },[target,query.dataUpdatedAt])
+  const [open, setOpen] = useState(false)
+  const create = useMutation({
+    mutationFn: (form: GoalForm) => rpc.call('proactive.goal.create', {
+      ...form,
+      target: Number(form.target),
+      cooldown_minutes: Number(form.cooldown_minutes),
+      max_per_day: Number(form.max_per_day),
+    }),
+    onSuccess: () => {
+      setOpen(false)
+      void client.invalidateQueries({ queryKey: ['proactive'] })
+    },
+  })
+
+  return (
+    <section className="proactive-panel">
+      <div className="memory-import-heading">
+        <div>
+          <h2>{ui("目标提醒", "Goal alerts")}</h2>
+          <p>{ui("持久目标只在新鲜观测违反规则时提醒，不会替你执行操作。", "Get alerts when fresh observations fall outside your rules. No actions run.")}</p>
+        </div>
+        <button aria-label={ui("创建目标", "Create goal")} onClick={() => setOpen(value => !value)}>
+          <Plus size={16} />
+        </button>
+      </div>
+      <div className="proactive-safety">
+        <ShieldCheck size={15} />
+        {ui("只读提醒 · 每目标有冷却与每日上限 · 静默时段内不推送", "Read-only alerts respect cooldowns, daily limits and quiet hours.")}
+      </div>
+      {open && <GoalForm close={() => setOpen(false)} submit={form => create.mutate(form)} />}
+      {create.error && <ErrorBox error={create.error} />}
+      {query.error && <ErrorBox error={query.error} />}
+      {!query.data?.goals.length && !query.isLoading ? (
+        <Empty
+          icon={BellRing}
+          title={ui("还没有目标", "No goals yet")}
+          hint={ui("创建一条可量化的目标，再录入带来源和有效期的观测。", "Set a metric goal and add a dated observation with its source.")}
+          action={<button className="primary" onClick={() => setOpen(true)}>{ui("创建第一个目标", "Create your first goal")}</button>}
+        />
+      ) : (
+        <div className="proactive-goal-list">
+          {query.data?.goals.map(goal => (
+            <GoalCard key={goal.id} goal={goal} openChat={openChat}/>
+          ))}
+        </div>
+      )}
+      {Boolean(query.data?.decisions.length) && (
+        <div className="proactive-history">
+          <h3>{ui("最近决策", "Recent decisions")}</h3>
+          {query.data?.decisions.slice(0, 8).map(decision => (
+            <article key={decision.id} className={`proactive-decision ${decision.action}`}>
+              <span>{decision.action === 'notify' ? ui("提醒", "Alert") : ui("静默", "Silent")}</span>
+              <div>
+                <strong>{decision.goal_title} · {decisionLabels()[decision.reason] || decision.reason}</strong>
+                <small>{decision.message} · {new Date(decision.created_at).toLocaleString()}</small>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
+
+interface GoalForm {
+  title: string
+  observation_key: string
+  operator: ProactiveGoal['rule']['operator']
+  target: string
+  unit: string
+  timezone: string
+  quiet_hours_start: string
+  quiet_hours_end: string
+  cooldown_minutes: string
+  max_per_day: string
+}
+
+function GoalForm({ close, submit }: { close(): void; submit(form: GoalForm): void }) {
+  const [form, setForm] = useState<GoalForm>({
+    title: '',
+    observation_key: '',
+    operator: 'gte',
+    target: '',
+    unit: '',
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai',
+    quiet_hours_start: '22:00',
+    quiet_hours_end: '08:00',
+    cooldown_minutes: '1440',
+    max_per_day: '1',
+  })
+  const update = (key: keyof GoalForm, value: string) => setForm(current => ({ ...current, [key]: value }))
+  return (
+    <form
+      className="proactive-goal-form"
+      onSubmit={event => {
+        event.preventDefault()
+        submit(form)
+      }}
+    >
+      <label>{ui("目标名称", "Goal name")}<input value={form.title} onChange={event => update('title', event.target.value)} required maxLength={120} /></label>
+      <div className="proactive-form-row">
+        <label>{ui("观测键", "Metric key")}<input value={form.observation_key} onChange={event => update('observation_key', event.target.value)} required placeholder={ui("例如 weekly_progress", "e.g. weekly_progress")} /></label>
+        <label>{ui("目标条件", "Condition")}
+          <select value={form.operator} onChange={event => update('operator', event.target.value)}>
+            {operators().map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
+      </div>
+      <div className="proactive-form-row">
+        <label>{ui("目标值", "Target")}<input type="number" step="any" value={form.target} onChange={event => update('target', event.target.value)} required /></label>
+        <label>{ui("单位", "Unit")}<input value={form.unit} onChange={event => update('unit', event.target.value)} placeholder={ui("可选", "Optional")} maxLength={24} /></label>
+      </div>
+      <div className="proactive-form-row">
+        <label>{ui("静默开始", "Quiet from")}<input type="time" value={form.quiet_hours_start} onChange={event => update('quiet_hours_start', event.target.value)} required /></label>
+        <label>{ui("静默结束", "Quiet until")}<input type="time" value={form.quiet_hours_end} onChange={event => update('quiet_hours_end', event.target.value)} required /></label>
+      </div>
+      <label>{ui("IANA 时区", "IANA time zone")}<input value={form.timezone} onChange={event => update('timezone', event.target.value)} required /></label>
+      <div className="proactive-form-row">
+        <label>{ui("提醒冷却（分钟）", "Cooldown (minutes)")}<input type="number" min="15" max="10080" value={form.cooldown_minutes} onChange={event => update('cooldown_minutes', event.target.value)} required /></label>
+        <label>{ui("每日提醒上限", "Daily limit")}<input type="number" min="1" max="5" value={form.max_per_day} onChange={event => update('max_per_day', event.target.value)} required /></label>
+      </div>
+      <p className="field-note">{ui("有效观测之外不会触发提醒；目前不执行 Agent、文件或网络操作。", "Only valid observations can trigger alerts. No agent, file or network actions run.")}</p>
+      <div className="card-actions">
+        <button type="button" onClick={close}>{ui("返回", "Back")}</button>
+        <button className="primary" type="submit">{ui("保存目标", "Save goal")}</button>
+      </div>
+    </form>
+  )
+}
+
+function GoalCard({ goal,openChat }: { goal: ProactiveGoal;openChat(id:string):void }) {
+  const discuss=useMutation({mutationFn:()=>rpc.call<{chat:string}>('watch.chat',{goal_id:goal.id}),onSuccess:r=>openChat(r.chat)})
+  const stop=useMutation({mutationFn:()=>rpc.call('proactive.goal.stop',{goal_id:goal.id}),onSuccess:()=>client.invalidateQueries({queryKey:['proactive']})})
+  const client = useQueryClient()
+  const [value, setValue] = useState('')
+  const [source, setSource] = useState('用户手动录入')
+  const [validity, setValidity] = useState('60')
+  const observation = useMutation({
+    mutationFn: () => rpc.call('proactive.observation.record', {
+      goal_id: goal.id,
+      value: Number(value),
+      source,
+      valid_for_minutes: Number(validity),
+    }),
+    onSuccess: () => {
+      setValue('')
+      void client.invalidateQueries({ queryKey: ['proactive'] })
+    },
+  })
+  const status = useMutation({
+    mutationFn: () => rpc.call(`proactive.goal.${goal.status === 'active' ? 'pause' : 'resume'}`, { goal_id: goal.id }),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['proactive'] }),
+  })
+
+  return (
+    <article className="proactive-goal-card" id={'metric-goal-'+goal.id} tabIndex={-1}>
+      <header>
+        <div>
+          <h3>{goal.title}</h3>
+          <p>{goal.watch?([goal.watch.field,({below:'低于',above:'高于',contains:'包含',changed:'内容变化'} as Record<string,string>)[goal.watch.condition],goal.watch.target].filter(Boolean).join(' ')):goalRule(goal)}</p>
+          {goal.watch && <small>{goal.watch.url} · {ui('每 5 分钟检查','Checks every 5 min')}</small>}
+          {goal.poll_error && <p role="status">{ui('上次读取失败','Last check failed')} · {goal.poll_error}</p>}
+        </div>
+        <StatusBadge value={goal.status} />
+      </header>
+      <div className="proactive-policy">
+        <span>{ui("静默", "Silent")} {goal.quiet_hours.start}–{goal.quiet_hours.end} · {goal.timezone}</span>
+        <span>{ui("冷却", "Cooldown")} {goal.cooldown_minutes} {ui("分钟 · 每日最多", "minutes · daily limit")} {goal.max_per_day} {ui("次", "times")}</span>
+      </div>
+      {goal.latest_observation && (
+        <div className="proactive-observation">
+          <strong>{ui("最近观测：", "Latest observation:")}{goal.latest_observation.value}{goal.rule.unit ? ` ${goal.rule.unit}` : ''}</strong>
+          <small>{ui("来源", "Source")} {goal.latest_observation.source} {ui("· 有效至", "· valid until")} {new Date(goal.latest_observation.valid_until).toLocaleString()}</small>
+          {goal.latest_decision && <small>{ui("决策：", "Decision:")}{decisionLabels()[goal.latest_decision.reason] || goal.latest_decision.reason}</small>}
+        </div>
+      )}
+      {!goal.watch && goal.status === 'active' && (
+        <form
+          className="proactive-observation-form"
+          onSubmit={event => {
+            event.preventDefault()
+            observation.mutate()
+          }}
+        >
+          <label>{ui("当前值", "Current value")}<input type="number" step="any" value={value} onChange={event => setValue(event.target.value)} required /></label>
+          <label>{ui("来源", "Source")}<input value={source} onChange={event => setSource(event.target.value)} required maxLength={200} /></label>
+          <label>{ui("有效分钟", "Valid for (minutes)")}<input type="number" min="1" max="10080" value={validity} onChange={event => setValidity(event.target.value)} required /></label>
+          <button className="primary" type="submit" disabled={observation.isPending}>
+            {observation.isPending ? ui("评估中…", "Evaluating…") : ui("记录并评估", "Record and evaluate")}
+          </button>
+        </form>
+      )}
+      {(observation.error || status.error) && <ErrorBox error={observation.error || status.error} />}
+      <div className="card-actions">
+        <button onClick={()=>discuss.mutate()} disabled={discuss.isPending}>{ui('在 Side chat 跟进','Discuss in a side chat')}</button>
+        {goal.status!=='stopped' && <button disabled={stop.isPending} onClick={()=>stop.mutate()}>{ui('停止监控','Stop monitoring')}</button>}
+        {discuss.error && <ErrorBox error={discuss.error}/>}
+        {stop.error && <ErrorBox error={stop.error}/>}
+        <button type="button" onClick={() => status.mutate()} disabled={status.isPending || goal.status==='stopped'}>
+          {goal.status==='stopped'?ui('已停止','Stopped'):goal.status === 'active' ? ui("暂停目标", "Pause goal") : ui("恢复目标", "Resume goal")}
+        </button>
+      </div>
+    </article>
+  )
+}

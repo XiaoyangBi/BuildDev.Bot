@@ -1,0 +1,35 @@
+[project]
+name = "builddev-bot"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1", "httpx>=0.27,<1", "playwright>=1.55,<2",
+  "aiosqlite>=0.20,<1", "pydantic>=2.9,<3", "python-dotenv>=1.0,<2",
+  "PyYAML>=6.0,<7", "croniter>=3.0,<4",
+]
+
+[project.scripts]
+builddev-bot = "kore_next.cli:main"
+builddev-bot-host = "kore_next.server:main"
+koreagent-next = "kore_next.cli:main"
+koreagent-next-host = "kore_next.server:main"
+
+[tool.setuptools.packages.find]
+include = ["kore_next", "evals"]
+namespaces = false
+
+[tool.setuptools.package-data]
+kore_next = ["record_page.html", "ds-part1.md", "ds-part2.md", "bundled_skills/**/*"]
+
+[project.optional-dependencies]
+test = ["pytest>=7,<9"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 150
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

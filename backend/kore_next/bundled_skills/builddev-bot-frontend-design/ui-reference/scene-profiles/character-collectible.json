@@ -1,0 +1,35 @@
+{
+  "scene": "scene-character-collectible",
+  "ui_reference_affinity": [
+    "expressive-3d-avatar-portrait-01",
+    "expressive-3d-blindbox-toy-01",
+    "expressive-3d-kawaii-creature-01",
+    "expressive-celestial-vinyl-illustration-01",
+    "expressive-classical-graphic-mark-01",
+    "expressive-cozy-topdown-adventure-01",
+    "expressive-fantasy-dream-creature-01",
+    "expressive-flat-tarot-app-01",
+    "expressive-game-collection-shelf-01",
+    "expressive-occult-botanical-dark-01",
+    "expressive-organic-wilderkind-01",
+    "expressive-pastel-isometric-monument-01",
+    "expressive-pixel-game-desk-01",
+    "expressive-playful-creator-system-01",
+    "expressive-soft-3d-cozy-landscape-01",
+    "expressive-tarot-gradient-cards-01",
+    "expressive-woodcut-tarot-print-01",
+    "modern-cloud-companion-01"
+  ],
+  "design_system_affinity": [
+    "nintendo-2001",
+    "playstation",
+    "pinterest",
+    "figma",
+    "clay",
+    "shopify",
+    "airbnb",
+    "nike",
+    "minimax",
+    "miro"
+  ]
+}

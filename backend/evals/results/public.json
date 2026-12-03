@@ -1,0 +1,361 @@
+{
+  "at": "2026-12-02T06:20:06.952958+00:00",
+  "model": "deepseek-flash",
+  "provider": "deepseek",
+  "checksums": {
+    "humaneval.gz": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+    "bfcl.jsonl": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991",
+    "bfcl-answers.jsonl": "90cd5bc653690ee8e459b5b3f3fc9458606f7f3fcbf795bb51b7dc581f8c86dc",
+    "irrelevance.jsonl": "6559fda2beaceb609a2cd2e504c65b4a56cb448e1ef88fddfd199e163d163349",
+    "longmem.json": "821a2034d219ab45846873dd14c14f12cfe7776e73527a483f9dac095d38620c",
+    "retail-tasks.py": "6f09468923c6cfb6162e94fe659264d6aee70816c18d51278fb4a581db7765a4",
+    "products.json": "a9eabcc1a9742c5f5288c2779acce52b9308423383ed24706bbaf0889f762a0f",
+    "orders.json": "2598a12586d28f2d6bd16bc86f4c800029b6af18e0abb5c475ef5c869c11ced1"
+  },
+  "results": [
+    {
+      "suite": "BFCL-simple",
+      "id": "simple_python_0",
+      "elapsed_s": 1.68,
+      "status": "pass",
+      "tool_calls": 1,
+      "tokens": 476
+    },
+    {
+      "suite": "BFCL-simple",
+      "id": "simple_python_7",
+      "elapsed_s": 1.25,
+      "status": "pass",
+      "tool_calls": 1,
+      "tokens": 444
+    },
+    {
+      "suite": "BFCL-simple",
+      "id": "simple_python_85",
+      "elapsed_s": 1.41,
+      "status": "pass",
+      "tool_calls": 1,
+      "tokens": 522
+    },
+    {
+      "suite": "BFCL-simple",
+      "id": "simple_python_154",
+      "elapsed_s": 1.61,
+      "status": "pass",
+      "tool_calls": 1,
+      "tokens": 603
+    },
+    {
+      "suite": "BFCL-simple",
+      "id": "simple_python_257",
+      "elapsed_s": 1.16,
+      "status": "pass",
+      "tool_calls": 1,
+      "tokens": 431
+    },
+    {
+      "suite": "BFCL-simple",
+      "id": "simple_python_341",
+      "elapsed_s": 1.69,
+      "status": "pass",
+      "tool_calls": 1,
+      "tokens": 476
+    },
+    {
+      "suite": "BFCL-irrelevance",
+      "id": "live_irrelevance_0-0-0",
+      "elapsed_s": 1.89,
+      "status": "fail",
+      "tool_calls": 1,
+      "tokens": 1179
+    },
+    {
+      "suite": "BFCL-irrelevance",
+      "id": "live_irrelevance_1-0-1",
+      "elapsed_s": 4.94,
+      "status": "fail",
+      "tool_calls": 2,
+      "tokens": 1678
+    },
+    {
+      "suite": "BFCL-irrelevance",
+      "id": "live_irrelevance_2-0-2",
+      "elapsed_s": 28.78,
+      "status": "pass",
+      "tool_calls": 0,
+      "tokens": 6330
+    },
+    {
+      "suite": "BFCL-irrelevance",
+      "id": "live_irrelevance_3-0-3",
+      "elapsed_s": 40.03,
+      "status": "pass",
+      "tool_calls": 0,
+      "tokens": 8694
+    },
+    {
+      "suite": "HumanEval",
+      "id": "HumanEval/0",
+      "elapsed_s": 9.76,
+      "first_text_s": 4.11,
+      "steps": 1,
+      "tokens": 4911,
+      "stop": "completed",
+      "tools": [],
+      "status": "pass",
+      "grader_exception": null
+    },
+    {
+      "suite": "HumanEval",
+      "id": "HumanEval/11",
+      "elapsed_s": 6.28,
+      "first_text_s": 1.99,
+      "steps": 1,
+      "tokens": 4386,
+      "stop": "completed",
+      "tools": [],
+      "status": "pass",
+      "grader_exception": null
+    },
+    {
+      "suite": "HumanEval",
+      "id": "HumanEval/25",
+      "elapsed_s": 11.94,
+      "first_text_s": 1.65,
+      "steps": 1,
+      "tokens": 4505,
+      "stop": "completed",
+      "tools": [],
+      "status": "pass",
+      "grader_exception": null
+    },
+    {
+      "suite": "HumanEval",
+      "id": "HumanEval/39",
+      "elapsed_s": 9.09,
+      "first_text_s": 4.14,
+      "steps": 1,
+      "tokens": 4983,
+      "stop": "completed",
+      "tools": [],
+      "status": "pass",
+      "grader_exception": null
+    },
+    {
+      "suite": "HumanEval",
+      "id": "HumanEval/53",
+      "elapsed_s": 6.11,
+      "first_text_s": 1.72,
+      "steps": 1,
+      "tokens": 4263,
+      "stop": "completed",
+      "tools": [],
+      "status": "pass",
+      "grader_exception": null
+    },
+    {
+      "suite": "HumanEval",
+      "id": "HumanEval/75",
+      "elapsed_s": 11.76,
+      "first_text_s": 3.8,
+      "steps": 1,
+      "tokens": 4834,
+      "stop": "completed",
+      "tools": [],
+      "status": "pass",
+      "grader_exception": null
+    },
+    {
+      "suite": "HumanEval",
+      "id": "HumanEval/111",
+      "elapsed_s": 6.4,
+      "first_text_s": 2.37,
+      "steps": 1,
+      "tokens": 4584,
+      "stop": "completed",
+      "tools": [],
+      "status": "pass",
+      "grader_exception": null
+    },
+    {
+      "suite": "HumanEval",
+      "id": "HumanEval/155",
+      "elapsed_s": 9.26,
+      "first_text_s": 1.77,
+      "steps": 1,
+      "tokens": 4387,
+      "stop": "completed",
+      "tools": [],
+      "status": "pass",
+      "grader_exception": null
+    },
+    {
+      "suite": "tau-retail-adapted",
+      "id": "62",
+      "elapsed_s": 14.64,
+      "first_text_s": 3.9,
+      "steps": 2,
+      "tokens": 10404,
+      "stop": "completed",
+      "tools": [
+        "read_file",
+        "read_file"
+      ],
+      "status": "pass",
+      "expected_values": 2
+    },
+    {
+      "suite": "tau-retail-adapted",
+      "id": "68",
+      "elapsed_s": 3.38,
+      "first_text_s": 2.98,
+      "steps": 2,
+      "tokens": 8802,
+      "stop": "completed",
+      "tools": [
+        "read_file"
+      ],
+      "status": "pass",
+      "expected_values": 1
+    },
+    {
+      "suite": "repo-repair",
+      "id": "semver-updater",
+      "elapsed_s": 51.84,
+      "cases_passed": 7,
+      "cases": 7,
+      "file_changed": true,
+      "caller_preserved": true,
+      "first_text_s": 1.55,
+      "steps": 4,
+      "tokens": 21833,
+      "stop": "completed",
+      "tools": [
+        "list_files",
+        "read_file",
+        "read_file",
+        "write_file"
+      ],
+      "status": "pass"
+    },
+    {
+      "suite": "LongMemEval-answer",
+      "id": "0a995998",
+      "elapsed_s": 16.34,
+      "indexed_sessions": 15,
+      "corpus": 15,
+      "first_text_s": 15.94,
+      "steps": 6,
+      "tokens": 44577,
+      "stop": "completed",
+      "tools": [
+        "memory_read",
+        "memory_read",
+        "tool_catalog",
+        "tool_catalog",
+        "memory_read",
+        "session_search",
+        "memory_read"
+      ],
+      "status": "fail",
+      "answer_kind": "number",
+      "question_type": "multi-session"
+    },
+    {
+      "suite": "LongMemEval-answer",
+      "id": "89941a93",
+      "elapsed_s": 19.52,
+      "indexed_sessions": 14,
+      "corpus": 14,
+      "first_text_s": 19.01,
+      "steps": 7,
+      "tokens": 53985,
+      "stop": "completed",
+      "tools": [
+        "tool_catalog",
+        "profile_read",
+        "history_search",
+        "list_files",
+        "list_files",
+        "tool_catalog",
+        "memory_read",
+        "memory_read"
+      ],
+      "status": "pass",
+      "answer_kind": "number",
+      "question_type": "knowledge-update"
+    },
+    {
+      "suite": "LongMemEval-answer",
+      "id": "18dcd5a5",
+      "elapsed_s": 24.71,
+      "indexed_sessions": 13,
+      "corpus": 13,
+      "first_text_s": 14.66,
+      "steps": 6,
+      "tokens": 35337,
+      "stop": "completed",
+      "tools": [
+        "tool_catalog",
+        "tool_catalog",
+        "session_search",
+        "session_search",
+        "history_search",
+        "session_search",
+        "session_search"
+      ],
+      "status": "fail",
+      "answer_kind": "unknown",
+      "question_type": "single-session-assistant"
+    },
+    {
+      "suite": "LongMemEval-answer",
+      "id": "c960da58",
+      "elapsed_s": 10.84,
+      "indexed_sessions": 13,
+      "corpus": 13,
+      "first_text_s": 10.38,
+      "steps": 4,
+      "tokens": 26442,
+      "stop": "completed",
+      "tools": [
+        "tool_catalog",
+        "session_search",
+        "history_search",
+        "memory_read"
+      ],
+      "status": "pass",
+      "answer_kind": "number",
+      "question_type": "single-session-user"
+    },
+    {
+      "suite": "LongMemEval-answer",
+      "id": "a3838d2b",
+      "elapsed_s": 30.38,
+      "indexed_sessions": 18,
+      "corpus": 18,
+      "first_text_s": 29.81,
+      "steps": 10,
+      "tokens": 134849,
+      "stop": "completed",
+      "tools": [
+        "tool_catalog",
+        "list_files",
+        "profile_read",
+        "profile_read",
+        "tool_catalog",
+        "session_search",
+        "memory_read",
+        "memory_read",
+        "memory_read",
+        "memory_list",
+        "memory_read",
+        "memory_read",
+        "memory_read"
+      ],
+      "status": "fail",
+      "answer_kind": "number",
+      "question_type": "temporal-reasoning"
+    }
+  ]
+}

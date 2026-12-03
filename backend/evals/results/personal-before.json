@@ -1,0 +1,77 @@
+{
+  "source_documents": 3,
+  "matching_merged_documents": 3,
+  "single_file_import": {
+    "supported": false,
+    "reason": "section_limit"
+  },
+  "candidate_sections": 8,
+  "reviewed": 8,
+  "risk_withheld": 0,
+  "duplicate_sections_on_repeat": 8,
+  "parsed_statuses": {
+    "active": 88,
+    "unparsed": 11,
+    "superseded": 10,
+    "closed": 1
+  },
+  "summary_chars": 2984,
+  "summary_facts": 18,
+  "obsolete_facts_in_summary": 0,
+  "unrelated_hit_counts": {
+    "marine": 0,
+    "astronomy": 0,
+    "ceramics": 0
+  },
+  "top5": [
+    {
+      "id": "address",
+      "gold_sections": 3,
+      "retrieved": 0,
+      "first_relevant_rank": null,
+      "status": "fail"
+    },
+    {
+      "id": "language",
+      "gold_sections": 1,
+      "retrieved": 0,
+      "first_relevant_rank": null,
+      "status": "fail"
+    },
+    {
+      "id": "public-code",
+      "gold_sections": 0,
+      "retrieved": 0,
+      "first_relevant_rank": null,
+      "status": "unscorable"
+    },
+    {
+      "id": "work-samples",
+      "gold_sections": 1,
+      "retrieved": 0,
+      "first_relevant_rank": null,
+      "status": "fail"
+    },
+    {
+      "id": "job-search",
+      "gold_sections": 2,
+      "retrieved": 0,
+      "first_relevant_rank": null,
+      "status": "fail"
+    },
+    {
+      "id": "briefs",
+      "gold_sections": 1,
+      "retrieved": 0,
+      "first_relevant_rank": null,
+      "status": "fail"
+    },
+    {
+      "id": "travel",
+      "gold_sections": 2,
+      "retrieved": 0,
+      "first_relevant_rank": null,
+      "status": "fail"
+    }
+  ]
+}

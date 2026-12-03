@@ -1,0 +1,38 @@
+{
+  "scene": "scene-game-play",
+  "ui_reference_affinity": [
+    "expressive-bold-color-block-01",
+    "expressive-casual-level-map-01",
+    "expressive-cozy-topdown-adventure-01",
+    "expressive-dark-bioluminescent-hero-01",
+    "expressive-flat-tarot-app-01",
+    "expressive-fungal-3d-fantasy-01",
+    "expressive-game-collection-shelf-01",
+    "expressive-game-hud-inventory-01",
+    "expressive-generative-geometric-01",
+    "expressive-glitch-grunge-collage-01",
+    "expressive-hyperbold-type-01",
+    "expressive-inkwash-platformer-01",
+    "expressive-organic-wilderkind-01",
+    "expressive-parchment-world-map-01",
+    "expressive-pixel-cinematic-sky-01",
+    "expressive-pixel-cozy-cabin-01",
+    "expressive-pixel-game-desk-01",
+    "expressive-pixel-meadow-vista-01",
+    "expressive-playful-cutout-illustration-01",
+    "expressive-psychedelic-chroma-01",
+    "expressive-quest-board-fantasy-01",
+    "expressive-retro-interior-illustration-01",
+    "expressive-soft-3d-cozy-landscape-01"
+  ],
+  "design_system_affinity": [
+    "playstation",
+    "nintendo-2001",
+    "framer",
+    "runwayml",
+    "nvidia",
+    "apple",
+    "spotify",
+    "expo"
+  ]
+}

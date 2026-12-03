@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #E8E4DC; }
+</style>
+</helmet>
+
+<!-- Default shape, not a template to match: two groups, labels above each frame. Restructure
+     freely when the ask calls for something else. See SKILL.md -> Axis & scope. -->
+<div style="min-height: 100vh; padding: 72px 80px 120px; box-sizing: border-box; font-family: 'IBM Plex Sans', 'Noto Sans SC', system-ui, sans-serif; color: #1C1A17;">
+
+  <!-- Document header -->
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 72px; max-width: 720px;">
+    <div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #8B8478;">Prototype · Mobile</div>
+    <div style="font-family: 'Noto Serif SC', serif; font-size: 40px; font-weight: 400;">Product name</div>
+    <div style="font-size: 15px; line-height: 1.7; color: #6E675C;">One-line product promise. Replace with the real pitch.</div>
+  </div>
+
+  <!-- SECTION 01 — grouped by module. Second level here splits by sub-module. -->
+  <div style="margin-bottom: 88px;">
+    <div style="margin-bottom: 36px; max-width: 1000px;">
+      <div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.18em; color: #A79F92; margin-bottom: 8px;">SECTION · 01</div>
+      <div style="display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap;">
+        <div style="font-family: 'Noto Serif', Georgia, serif; font-size: 24px; font-weight: 500;">Primary navigation</div>
+        <div style="font-size: 14px; line-height: 1.7; color: #6E675C;">Main entry points and core screens of the app.</div>
+      </div>
+      <div style="height: 1px; background: #D6D0C4; margin-top: 20px;"></div>
+    </div>
+
+    <div style="display: flex; gap: 72px; align-items: flex-start; flex-wrap: wrap;">
+
+      <!-- Screen: label ABOVE the frame. min-height + flex-end keeps every frame
+           in the row starting at the same y, whatever each description wraps to.
+           data-screen is what a prototype comment reports back — keep it in sync
+           with the printed label. -->
+      <div data-screen="01 Home" style="display: flex; flex-direction: column; width: 402px;">
+        <div style="min-height: 76px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; margin-bottom: 18px;">
+          <div style="display: flex; align-items: baseline; gap: 10px;">
+            <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: #A79F92;">01</span>
+            <span style="font-size: 15px; font-weight: 600;">Home</span>
+          </div>
+          <div style="font-size: 13px; line-height: 1.6; color: #6E675C;">Default landing screen — today's overview and primary actions.</div>
+        </div>
+        <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+          <div style="height: 100%; background: #FAF8F4; padding: 62px 24px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px;">
+            <div style="font-family: 'Noto Serif', Georgia, serif; font-size: 28px;">Home</div>
+            <div style="font-size: 14px; line-height: 1.6; color: #7A7266;">Primary screen content goes here.</div>
+          </div>
+        </x-import>
+      </div>
+
+      <div data-screen="02 Detail" style="display: flex; flex-direction: column; width: 402px;">
+        <div style="min-height: 76px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; margin-bottom: 18px;">
+          <div style="display: flex; align-items: baseline; gap: 10px;">
+            <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: #A79F92;">02</span>
+            <span style="font-size: 15px; font-weight: 600;">Detail</span>
+          </div>
+          <div style="font-size: 13px; line-height: 1.6; color: #6E675C;">Opened from any home item — full fields and secondary actions.</div>
+        </div>
+        <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+          <div style="height: 100%; background: #FAF8F4; padding: 62px 24px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px;">
+            <div style="font-family: 'Noto Serif', Georgia, serif; font-size: 28px;">Detail</div>
+            <div style="font-size: 14px; line-height: 1.6; color: #7A7266;">Detail screen content goes here.</div>
+          </div>
+        </x-import>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 02 — same module, second level split by state instead. Swap the
+       axis per section: sub-module, state, or flow step, whichever reads best. -->
+  <div style="margin-bottom: 88px;">
+    <div style="margin-bottom: 36px; max-width: 1000px;">
+      <div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.18em; color: #A79F92; margin-bottom: 8px;">SECTION · 02</div>
+      <div style="display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap;">
+        <div style="font-family: 'Noto Serif', Georgia, serif; font-size: 24px; font-weight: 500;">Detail · States</div>
+        <div style="font-size: 14px; line-height: 1.7; color: #6E675C;">How the same screen looks under different data states.</div>
+      </div>
+      <div style="height: 1px; background: #D6D0C4; margin-top: 20px;"></div>
+    </div>
+
+    <div style="display: flex; gap: 72px; align-items: flex-start; flex-wrap: wrap;">
+      <div data-screen="01 Empty" style="display: flex; flex-direction: column; width: 402px;">
+        <div style="min-height: 76px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; margin-bottom: 18px;">
+          <div style="display: flex; align-items: baseline; gap: 10px;">
+            <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: #A79F92;">01</span>
+            <span style="font-size: 15px; font-weight: 600;">Empty</span>
+          </div>
+          <div style="font-size: 13px; line-height: 1.6; color: #6E675C;">First visit with no data yet — onboarding empty state.</div>
+        </div>
+        <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+          <div style="height: 100%; background: #FAF8F4; padding: 62px 24px 30px; box-sizing: border-box; display: flex; align-items: center; justify-content: center;">
+            <div style="font-size: 14px; color: #A79F92;">Empty state</div>
+          </div>
+        </x-import>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

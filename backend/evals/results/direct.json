@@ -1,0 +1,71 @@
+{
+  "model": "deepseek-flash",
+  "provider": "deepseek",
+  "dataset_sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+  "results": [
+    {
+      "id": "HumanEval/0",
+      "elapsed_s": 4.42,
+      "status": "pass",
+      "grader_exception": null,
+      "tokens": 743,
+      "first_text_s": 3.85
+    },
+    {
+      "id": "HumanEval/11",
+      "elapsed_s": 4.0,
+      "status": "pass",
+      "grader_exception": null,
+      "tokens": 479,
+      "first_text_s": 3.65
+    },
+    {
+      "id": "HumanEval/25",
+      "elapsed_s": 7.42,
+      "status": "pass",
+      "grader_exception": null,
+      "tokens": 813,
+      "first_text_s": 7.06
+    },
+    {
+      "id": "HumanEval/39",
+      "elapsed_s": 23.76,
+      "status": "pass",
+      "grader_exception": null,
+      "tokens": 4486,
+      "first_text_s": 22.85
+    },
+    {
+      "id": "HumanEval/53",
+      "elapsed_s": 1.58,
+      "status": "pass",
+      "grader_exception": null,
+      "tokens": 201,
+      "first_text_s": 1.44
+    },
+    {
+      "id": "HumanEval/75",
+      "elapsed_s": 5.94,
+      "status": "pass",
+      "grader_exception": null,
+      "tokens": 975,
+      "first_text_s": 5.69
+    },
+    {
+      "id": "HumanEval/111",
+      "elapsed_s": 3.77,
+      "status": "pass",
+      "grader_exception": null,
+      "tokens": 585,
+      "first_text_s": 3.52
+    },
+    {
+      "id": "HumanEval/155",
+      "elapsed_s": 3.73,
+      "status": "pass",
+      "grader_exception": null,
+      "tokens": 358,
+      "first_text_s": 2.96
+    }
+  ]
+}

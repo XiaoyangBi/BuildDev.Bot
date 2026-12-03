@@ -1,0 +1,243 @@
+/*
+ * [INPUT]: 无外部样式依赖；读取 html[data-theme] 与系统 prefers-color-scheme
+ * [OUTPUT]: 定义全局 Design Tokens（色彩、表面层级、1px 细线、多层阴影、字体栈与关键帧动画）
+ * [POS]: desktop/src/styles 的最底层原子变量表；被 layout.css、chat.css、pages.css 与 runExplorer.css 消费
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
+:root {
+  --font-sans: "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+
+  /* 表面层级：Canvas -> Recessed -> Elevated -> Floating */
+  color-scheme: light;
+  --bg-canvas: #fdfdfb;
+  --bg-mesh-1: rgba(29, 78, 216, 0.055);
+  --bg-mesh-2: rgba(15, 157, 104, 0.045);
+  --surface-rail: #f4f5f1;
+  --surface-subtle: #f6f7f4;
+  --surface-well: #f4f3ef;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.82);
+  --surface-hover: #f2f1ec;
+
+  /* 墨色与中性文字 */
+  --ink: #12151c;
+  --ink-secondary: #3c4352;
+  --muted: #545e62;
+  --subtle: #606b70;
+  --field-edge: #858b86;
+
+  /* 1px 精工细线 */
+  --line: rgba(18, 21, 28, 0.09);
+  --line-strong: rgba(18, 21, 28, 0.16);
+  --line-specular: rgba(255, 255, 255, 0.9);
+
+  /* 主强调色：深钴蓝（避免平庸紫色渐变） */
+  --accent: #21604c;
+  --accent-hover: #174a3b;
+  --accent-soft: #e4eee7;
+  --accent-ring: #39715b35;
+
+  /* 语义色 */
+  --success: #0f8a5f;
+  --success-soft: rgba(15, 138, 95, 0.1);
+  --warning: #b86a0b;
+  --warning-soft: rgba(184, 106, 11, 0.11);
+  --danger: #cc3347;
+  --danger-soft: rgba(204, 51, 71, 0.1);
+  --info: #1d4ed8;
+  --info-soft: rgba(29, 78, 216, 0.09);
+
+  /* 代码块深色终端感 */
+  --code-bg: #12161f;
+  --code-ink: #e7ecf5;
+  --code-line: rgba(255, 255, 255, 0.08);
+
+  /* 分层阴影（Zayden + Ghani 混合轻盈质感） */
+  --shadow-xs: 0 1px 2px rgba(16, 20, 32, 0.04);
+  --shadow-sm: 0 1px 2px rgba(16, 20, 32, 0.04), 0 4px 12px rgba(16, 20, 32, 0.04);
+  --shadow-md: 0 2px 4px rgba(16, 20, 32, 0.04), 0 12px 28px rgba(16, 20, 32, 0.07);
+  --shadow-lg: 0 4px 10px rgba(16, 20, 32, 0.06), 0 24px 64px rgba(16, 20, 32, 0.16);
+
+  /* 几何圆角与动效 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg-canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #191c1b;
+  --bg-mesh-1: rgba(91, 132, 255, 0.09);
+  --bg-mesh-2: rgba(45, 212, 160, 0.05);
+  --surface-rail: #141715;
+  --surface-subtle: #171a18;
+  --surface-well: #212522;
+  --surface: #202421;
+  --surface-elevated: #272c29;
+  --surface-glass: #191c1b;
+  --surface-hover: #2d3430;
+
+  --ink: #eef1f7;
+  --ink-secondary: #c5cddb;
+  --muted: #aab4c3;
+  --subtle: #9aa6b8;
+  --field-edge: #848d86;
+
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --line-specular: rgba(255, 255, 255, 0.07);
+
+  --accent: #9ad5b5;
+  --accent-hover: #b4dfc8;
+  --accent-soft: #293a31;
+  --accent-ring: #9ad5b540;
+
+  --success: #34c78e;
+  --success-soft: rgba(52, 199, 142, 0.14);
+  --warning: #f0ad4e;
+  --warning-soft: rgba(240, 173, 78, 0.14);
+  --danger: #f56c7d;
+  --danger-soft: rgba(245, 108, 125, 0.14);
+  --info: #91adff;
+  --info-soft: rgba(91, 132, 255, 0.15);
+
+  --code-bg: #0c0f16;
+  --code-ink: #e5ebf6;
+  --code-line: rgba(255, 255, 255, 0.08);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.35), 0 16px 36px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.45), 0 28px 72px rgba(0, 0, 0, 0.65);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 全局 Reset 与动效原语                                                       */
+/* -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--bg-canvas);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border: 2.5px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+button:focus-visible,
+.button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

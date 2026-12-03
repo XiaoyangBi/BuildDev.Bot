@@ -1,0 +1,30 @@
+{
+  "scene": "scene-workflow-data",
+  "ui_reference_affinity": [
+    "expressive-bauhaus-grid-01-bauhaus",
+    "expressive-duotone-grid-editorial-01",
+    "expressive-editorial-dataviz-poster-01",
+    "expressive-gestalt-constructivist-01-kandinsky",
+    "expressive-mesh-gradient-01-mesh",
+    "expressive-technical-data-poster-01",
+    "modern-clean-geometric-01-bauhaus",
+    "modern-desktop-metaphor-spatial-01",
+    "modern-flat-color-01-whering",
+    "modern-iridescent-soft-ai-01",
+    "modern-swiss-tile-grid-poster-01"
+  ],
+  "design_system_affinity": [
+    "linear.app",
+    "airtable",
+    "notion",
+    "zapier",
+    "hashicorp",
+    "binance",
+    "shopify",
+    "sentry",
+    "wise",
+    "cal",
+    "intercom",
+    "miro"
+  ]
+}

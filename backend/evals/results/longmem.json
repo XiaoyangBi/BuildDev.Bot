@@ -1,0 +1,110 @@
+[
+  {
+    "id": "6a1eabeb",
+    "type": "knowledge-update",
+    "corpus": 14,
+    "withheld": 0,
+    "gold": 2,
+    "found": 2,
+    "all_gold_top5": true
+  },
+  {
+    "id": "6aeb4375",
+    "type": "knowledge-update",
+    "corpus": 14,
+    "withheld": 0,
+    "gold": 2,
+    "found": 2,
+    "all_gold_top5": true
+  },
+  {
+    "id": "0a995998",
+    "type": "multi-session",
+    "corpus": 15,
+    "withheld": 0,
+    "gold": 3,
+    "found": 3,
+    "all_gold_top5": true
+  },
+  {
+    "id": "6d550036",
+    "type": "multi-session",
+    "corpus": 16,
+    "withheld": 0,
+    "gold": 4,
+    "found": 2,
+    "all_gold_top5": false
+  },
+  {
+    "id": "7161e7e2",
+    "type": "single-session-assistant",
+    "corpus": 13,
+    "withheld": 0,
+    "gold": 1,
+    "found": 1,
+    "all_gold_top5": true
+  },
+  {
+    "id": "c4f10528",
+    "type": "single-session-assistant",
+    "corpus": 13,
+    "withheld": 0,
+    "gold": 1,
+    "found": 1,
+    "all_gold_top5": true
+  },
+  {
+    "id": "8a2466db",
+    "type": "single-session-preference",
+    "corpus": 13,
+    "withheld": 0,
+    "gold": 1,
+    "found": 1,
+    "all_gold_top5": true
+  },
+  {
+    "id": "06878be2",
+    "type": "single-session-preference",
+    "corpus": 13,
+    "withheld": 0,
+    "gold": 1,
+    "found": 1,
+    "all_gold_top5": true
+  },
+  {
+    "id": "e47becba",
+    "type": "single-session-user",
+    "corpus": 13,
+    "withheld": 0,
+    "gold": 1,
+    "found": 1,
+    "all_gold_top5": true
+  },
+  {
+    "id": "118b2229",
+    "type": "single-session-user",
+    "corpus": 13,
+    "withheld": 0,
+    "gold": 1,
+    "found": 1,
+    "all_gold_top5": true
+  },
+  {
+    "id": "gpt4_2655b836",
+    "type": "temporal-reasoning",
+    "corpus": 15,
+    "withheld": 0,
+    "gold": 3,
+    "found": 2,
+    "all_gold_top5": false
+  },
+  {
+    "id": "gpt4_2487a7cb",
+    "type": "temporal-reasoning",
+    "corpus": 14,
+    "withheld": 0,
+    "gold": 2,
+    "found": 2,
+    "all_gold_top5": true
+  }
+]

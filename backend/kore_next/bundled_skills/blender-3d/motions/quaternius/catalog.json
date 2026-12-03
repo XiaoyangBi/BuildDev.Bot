@@ -1,0 +1,746 @@
+{
+  "schema_version": 1,
+  "source": "https://quaternius.itch.io/universal-animation-library",
+  "edition": "Standard",
+  "license": "CC0-1.0",
+  "archive_sha256": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724",
+  "archive_bytes": 15904933,
+  "asset_bytes": 63648179,
+  "files": [
+    {
+      "path": "Godot_Setup.png",
+      "bytes": 499312,
+      "sha256": "8fde3e49385c3b3dc214bfe2bc61dde6f873a06f57cab9b245c8fc2543bc7496"
+    },
+    {
+      "path": "License.txt",
+      "bytes": 332,
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 702,
+      "sha256": "ccd02718886b5a57f10f0a8911a38cfe10c36880e1d6dfa3445923fba32d2a72"
+    },
+    {
+      "path": "UAL1_Standard.fbx",
+      "bytes": 23754684,
+      "sha256": "21b32d912da3cb93426d974fb945e86f5b2e86970acd2ce89905e0fbf9f1dcc2"
+    },
+    {
+      "path": "UAL1_Standard_RM.fbx",
+      "bytes": 23767852,
+      "sha256": "5a5f5de6f18e9c91cdbc40eb26319ec85cc45070bc00965bc2737beb4b2984ea"
+    },
+    {
+      "path": "Unity_Setup.png",
+      "bytes": 237945,
+      "sha256": "1f9ac00f442c4342fae060150a2cfb5a825f7e3b6e8ffd8ce01044e4fe31f7c9"
+    },
+    {
+      "path": "UAL1_Standard.glb",
+      "bytes": 7618436,
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997"
+    },
+    {
+      "path": "UAL1_Standard_RM.glb",
+      "bytes": 7620504,
+      "sha256": "be684571ed655a1b892c2c07e6e2aeca053b606c442d34004adaf1d944090d01"
+    },
+    {
+      "path": "Unreal_Setup.png",
+      "bytes": 148412,
+      "sha256": "c2c64e659943c634f538329ea0904f7902ab4194d0aaae77ac486d236171d00c"
+    }
+  ],
+  "motions": [
+    {
+      "name": "A_TPose",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 0,
+      "root_motion_variant": false,
+      "duration_seconds": 2.5,
+      "channel_count": 195
+    },
+    {
+      "name": "Crouch_Fwd_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 1,
+      "root_motion_variant": false,
+      "duration_seconds": 2,
+      "channel_count": 195
+    },
+    {
+      "name": "Crouch_Idle_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 2,
+      "root_motion_variant": false,
+      "duration_seconds": 2.933333,
+      "channel_count": 195
+    },
+    {
+      "name": "Dance_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 3,
+      "root_motion_variant": false,
+      "duration_seconds": 1,
+      "channel_count": 195
+    },
+    {
+      "name": "Death01",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 4,
+      "root_motion_variant": false,
+      "duration_seconds": 2.4,
+      "channel_count": 195
+    },
+    {
+      "name": "Driving_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 5,
+      "root_motion_variant": false,
+      "duration_seconds": 1.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Fixing_Kneeling",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 6,
+      "root_motion_variant": false,
+      "duration_seconds": 5.2,
+      "channel_count": 195
+    },
+    {
+      "name": "Hit_Chest",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 7,
+      "root_motion_variant": false,
+      "duration_seconds": 0.333333,
+      "channel_count": 195
+    },
+    {
+      "name": "Hit_Head",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 8,
+      "root_motion_variant": false,
+      "duration_seconds": 0.433333,
+      "channel_count": 195
+    },
+    {
+      "name": "Idle_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 9,
+      "root_motion_variant": false,
+      "duration_seconds": 2.5,
+      "channel_count": 195
+    },
+    {
+      "name": "Idle_Talking_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 10,
+      "root_motion_variant": false,
+      "duration_seconds": 2.933333,
+      "channel_count": 195
+    },
+    {
+      "name": "Idle_Torch_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 11,
+      "root_motion_variant": false,
+      "duration_seconds": 1.266667,
+      "channel_count": 195
+    },
+    {
+      "name": "Interact",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 12,
+      "root_motion_variant": false,
+      "duration_seconds": 2,
+      "channel_count": 195
+    },
+    {
+      "name": "Jog_Fwd_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 13,
+      "root_motion_variant": false,
+      "duration_seconds": 0.933333,
+      "channel_count": 195
+    },
+    {
+      "name": "Jump_Land",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 14,
+      "root_motion_variant": false,
+      "duration_seconds": 1.266667,
+      "channel_count": 195
+    },
+    {
+      "name": "Jump_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 15,
+      "root_motion_variant": false,
+      "duration_seconds": 2.5,
+      "channel_count": 195
+    },
+    {
+      "name": "Jump_Start",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 16,
+      "root_motion_variant": false,
+      "duration_seconds": 1.333333,
+      "channel_count": 195
+    },
+    {
+      "name": "PickUp_Table",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 17,
+      "root_motion_variant": false,
+      "duration_seconds": 0.833333,
+      "channel_count": 195
+    },
+    {
+      "name": "Pistol_Aim_Down",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 18,
+      "root_motion_variant": false,
+      "duration_seconds": 0.166667,
+      "channel_count": 195
+    },
+    {
+      "name": "Pistol_Aim_Neutral",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 19,
+      "root_motion_variant": false,
+      "duration_seconds": 0.166667,
+      "channel_count": 195
+    },
+    {
+      "name": "Pistol_Aim_Up",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 20,
+      "root_motion_variant": false,
+      "duration_seconds": 0.166667,
+      "channel_count": 195
+    },
+    {
+      "name": "Pistol_Idle_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 21,
+      "root_motion_variant": false,
+      "duration_seconds": 1.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Pistol_Reload",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 22,
+      "root_motion_variant": false,
+      "duration_seconds": 1.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Pistol_Shoot",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 23,
+      "root_motion_variant": false,
+      "duration_seconds": 0.633333,
+      "channel_count": 195
+    },
+    {
+      "name": "Punch_Cross",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 24,
+      "root_motion_variant": false,
+      "duration_seconds": 1,
+      "channel_count": 195
+    },
+    {
+      "name": "Punch_Jab",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 25,
+      "root_motion_variant": false,
+      "duration_seconds": 0.866667,
+      "channel_count": 195
+    },
+    {
+      "name": "Push_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 26,
+      "root_motion_variant": false,
+      "duration_seconds": 2.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Roll",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 27,
+      "root_motion_variant": false,
+      "duration_seconds": 1.466667,
+      "channel_count": 195
+    },
+    {
+      "name": "Sitting_Enter",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 28,
+      "root_motion_variant": false,
+      "duration_seconds": 1.3,
+      "channel_count": 195
+    },
+    {
+      "name": "Sitting_Exit",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 29,
+      "root_motion_variant": false,
+      "duration_seconds": 1.033333,
+      "channel_count": 195
+    },
+    {
+      "name": "Sitting_Idle_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 30,
+      "root_motion_variant": false,
+      "duration_seconds": 1.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Sitting_Talking_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 31,
+      "root_motion_variant": false,
+      "duration_seconds": 2.933333,
+      "channel_count": 195
+    },
+    {
+      "name": "Spell_Simple_Enter",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 32,
+      "root_motion_variant": false,
+      "duration_seconds": 0.533333,
+      "channel_count": 195
+    },
+    {
+      "name": "Spell_Simple_Exit",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 33,
+      "root_motion_variant": false,
+      "duration_seconds": 0.433333,
+      "channel_count": 195
+    },
+    {
+      "name": "Spell_Simple_Idle_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 34,
+      "root_motion_variant": false,
+      "duration_seconds": 2.1,
+      "channel_count": 195
+    },
+    {
+      "name": "Spell_Simple_Shoot",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 35,
+      "root_motion_variant": false,
+      "duration_seconds": 0.5,
+      "channel_count": 195
+    },
+    {
+      "name": "Sprint_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 36,
+      "root_motion_variant": false,
+      "duration_seconds": 0.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Swim_Fwd_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 37,
+      "root_motion_variant": false,
+      "duration_seconds": 1.333333,
+      "channel_count": 195
+    },
+    {
+      "name": "Swim_Idle_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 38,
+      "root_motion_variant": false,
+      "duration_seconds": 3.333333,
+      "channel_count": 195
+    },
+    {
+      "name": "Sword_Attack",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 39,
+      "root_motion_variant": false,
+      "duration_seconds": 1.533333,
+      "channel_count": 195
+    },
+    {
+      "name": "Sword_Idle",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 40,
+      "root_motion_variant": false,
+      "duration_seconds": 1.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Walk_Formal_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 41,
+      "root_motion_variant": false,
+      "duration_seconds": 1.333333,
+      "channel_count": 195
+    },
+    {
+      "name": "Walk_Loop",
+      "file": "UAL1_Standard.glb",
+      "animation_index": 42,
+      "root_motion_variant": false,
+      "duration_seconds": 1.333333,
+      "channel_count": 195
+    },
+    {
+      "name": "A_TPose",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 0,
+      "root_motion_variant": true,
+      "duration_seconds": 2.5,
+      "channel_count": 195
+    },
+    {
+      "name": "Crouch_Fwd_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 1,
+      "root_motion_variant": true,
+      "duration_seconds": 2,
+      "channel_count": 195
+    },
+    {
+      "name": "Crouch_Idle_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 2,
+      "root_motion_variant": true,
+      "duration_seconds": 2.933333,
+      "channel_count": 195
+    },
+    {
+      "name": "Dance_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 3,
+      "root_motion_variant": true,
+      "duration_seconds": 1,
+      "channel_count": 195
+    },
+    {
+      "name": "Death01",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 4,
+      "root_motion_variant": true,
+      "duration_seconds": 2.4,
+      "channel_count": 195
+    },
+    {
+      "name": "Driving_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 5,
+      "root_motion_variant": true,
+      "duration_seconds": 1.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Fixing_Kneeling",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 6,
+      "root_motion_variant": true,
+      "duration_seconds": 5.2,
+      "channel_count": 195
+    },
+    {
+      "name": "Hit_Chest",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 7,
+      "root_motion_variant": true,
+      "duration_seconds": 0.333333,
+      "channel_count": 195
+    },
+    {
+      "name": "Hit_Head",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 8,
+      "root_motion_variant": true,
+      "duration_seconds": 0.433333,
+      "channel_count": 195
+    },
+    {
+      "name": "Idle_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 9,
+      "root_motion_variant": true,
+      "duration_seconds": 2.5,
+      "channel_count": 195
+    },
+    {
+      "name": "Idle_Talking_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 10,
+      "root_motion_variant": true,
+      "duration_seconds": 2.933333,
+      "channel_count": 195
+    },
+    {
+      "name": "Idle_Torch_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 11,
+      "root_motion_variant": true,
+      "duration_seconds": 1.266667,
+      "channel_count": 195
+    },
+    {
+      "name": "Interact",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 12,
+      "root_motion_variant": true,
+      "duration_seconds": 2,
+      "channel_count": 195
+    },
+    {
+      "name": "Jog_Fwd_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 13,
+      "root_motion_variant": true,
+      "duration_seconds": 0.933333,
+      "channel_count": 195
+    },
+    {
+      "name": "Jump_Land",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 14,
+      "root_motion_variant": true,
+      "duration_seconds": 1.266667,
+      "channel_count": 195
+    },
+    {
+      "name": "Jump_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 15,
+      "root_motion_variant": true,
+      "duration_seconds": 2.5,
+      "channel_count": 195
+    },
+    {
+      "name": "Jump_Start",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 16,
+      "root_motion_variant": true,
+      "duration_seconds": 1.333333,
+      "channel_count": 195
+    },
+    {
+      "name": "PickUp_Table",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 17,
+      "root_motion_variant": true,
+      "duration_seconds": 0.833333,
+      "channel_count": 195
+    },
+    {
+      "name": "Pistol_Aim_Down",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 18,
+      "root_motion_variant": true,
+      "duration_seconds": 0.166667,
+      "channel_count": 195
+    },
+    {
+      "name": "Pistol_Aim_Neutral",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 19,
+      "root_motion_variant": true,
+      "duration_seconds": 0.166667,
+      "channel_count": 195
+    },
+    {
+      "name": "Pistol_Aim_Up",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 20,
+      "root_motion_variant": true,
+      "duration_seconds": 0.166667,
+      "channel_count": 195
+    },
+    {
+      "name": "Pistol_Idle_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 21,
+      "root_motion_variant": true,
+      "duration_seconds": 1.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Pistol_Reload",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 22,
+      "root_motion_variant": true,
+      "duration_seconds": 1.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Pistol_Shoot",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 23,
+      "root_motion_variant": true,
+      "duration_seconds": 0.633333,
+      "channel_count": 195
+    },
+    {
+      "name": "Punch_Cross",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 24,
+      "root_motion_variant": true,
+      "duration_seconds": 1,
+      "channel_count": 195
+    },
+    {
+      "name": "Punch_Jab",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 25,
+      "root_motion_variant": true,
+      "duration_seconds": 0.866667,
+      "channel_count": 195
+    },
+    {
+      "name": "Push_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 26,
+      "root_motion_variant": true,
+      "duration_seconds": 2.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Roll",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 27,
+      "root_motion_variant": true,
+      "duration_seconds": 1.466667,
+      "channel_count": 195
+    },
+    {
+      "name": "Sitting_Enter",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 28,
+      "root_motion_variant": true,
+      "duration_seconds": 1.3,
+      "channel_count": 195
+    },
+    {
+      "name": "Sitting_Exit",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 29,
+      "root_motion_variant": true,
+      "duration_seconds": 1.033333,
+      "channel_count": 195
+    },
+    {
+      "name": "Sitting_Idle_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 30,
+      "root_motion_variant": true,
+      "duration_seconds": 1.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Sitting_Talking_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 31,
+      "root_motion_variant": true,
+      "duration_seconds": 2.933333,
+      "channel_count": 195
+    },
+    {
+      "name": "Spell_Simple_Enter",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 32,
+      "root_motion_variant": true,
+      "duration_seconds": 0.533333,
+      "channel_count": 195
+    },
+    {
+      "name": "Spell_Simple_Exit",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 33,
+      "root_motion_variant": true,
+      "duration_seconds": 0.433333,
+      "channel_count": 195
+    },
+    {
+      "name": "Spell_Simple_Idle_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 34,
+      "root_motion_variant": true,
+      "duration_seconds": 2.1,
+      "channel_count": 195
+    },
+    {
+      "name": "Spell_Simple_Shoot",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 35,
+      "root_motion_variant": true,
+      "duration_seconds": 0.5,
+      "channel_count": 195
+    },
+    {
+      "name": "Sprint_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 36,
+      "root_motion_variant": true,
+      "duration_seconds": 0.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Swim_Fwd_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 37,
+      "root_motion_variant": true,
+      "duration_seconds": 1.333333,
+      "channel_count": 195
+    },
+    {
+      "name": "Swim_Idle_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 38,
+      "root_motion_variant": true,
+      "duration_seconds": 3.333333,
+      "channel_count": 195
+    },
+    {
+      "name": "Sword_Attack",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 39,
+      "root_motion_variant": true,
+      "duration_seconds": 1.533333,
+      "channel_count": 195
+    },
+    {
+      "name": "Sword_Idle",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 40,
+      "root_motion_variant": true,
+      "duration_seconds": 1.666667,
+      "channel_count": 195
+    },
+    {
+      "name": "Walk_Formal_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 41,
+      "root_motion_variant": true,
+      "duration_seconds": 1.333333,
+      "channel_count": 195
+    },
+    {
+      "name": "Walk_Loop",
+      "file": "UAL1_Standard_RM.glb",
+      "animation_index": 42,
+      "root_motion_variant": true,
+      "duration_seconds": 1.333333,
+      "channel_count": 195
+    }
+  ]
+}

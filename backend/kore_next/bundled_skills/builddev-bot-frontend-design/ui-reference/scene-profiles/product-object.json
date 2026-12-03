@@ -1,0 +1,38 @@
+{
+  "scene": "scene-product-object",
+  "ui_reference_affinity": [
+    "expressive-3d-botanical-branch-01",
+    "expressive-3d-floral-object-01",
+    "expressive-apple-graphic-study-01",
+    "expressive-blurred-orb-record-01",
+    "expressive-cinematic-capsule-home-01",
+    "expressive-cozy-object-flatlay-01",
+    "expressive-grain-collage-still-01",
+    "expressive-letterform-engraving-campaign-01",
+    "expressive-liquid-spatial-01",
+    "expressive-maximal-object-collage-01",
+    "expressive-midcentury-object-poster-01",
+    "expressive-museum-photo-poster-01",
+    "expressive-retail-sticker-collage-01",
+    "expressive-soft-3d-floral-01",
+    "expressive-type-deco-01-fontfusion",
+    "modern-clean-geometric-01-bauhaus",
+    "modern-earthy-organic-grid-01",
+    "modern-eco-minimal-01",
+    "modern-editorial-fashion-photo-01",
+    "modern-knockout-photo-poster-01",
+    "modern-quiet-nature-premium-01"
+  ],
+  "design_system_affinity": [
+    "apple",
+    "bmw",
+    "bmw-m",
+    "ferrari",
+    "tesla",
+    "nike",
+    "airbnb",
+    "shopify",
+    "mastercard",
+    "renault"
+  ]
+}

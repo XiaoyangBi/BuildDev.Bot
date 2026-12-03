@@ -1,0 +1,16 @@
+/* Hallmark v2.0.0 | polish | app | modern-minimal | BuildDev.Bot workspace */
+/* Review: keep sage for actions, use ruled rows for facts, put file evidence beside the answer. */
+/*
+ * [INPUT]: 聚合 tokens、layout、chat、pages 与 settings 样式表
+ * [OUTPUT]: 桌面端全局样式总入口，由 main.tsx 引入
+ * [POS]: desktop/src 的样式装配点；按原子变量 -> 壳层 -> 对话 -> 业务页顺序级联
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
+@import './styles/tokens.css';
+@import './styles/layout.css';
+@import './styles/chat.css';
+@import './styles/pages.css';
+@import './styles/settings.css';
+@import './styles/workspace.css';
+@import './styles/personal.css';

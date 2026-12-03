@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Electron / Desktop
+desktop/node_modules/
+desktop/dist/
+desktop/dist-electron/
+desktop/.electron-cache/
+npm-debug.log*
+
+# Runtime data & secrets
+.reference-memory/
+.env
+backend/.env
+backend/.koreagent-next/
+backend/.builddev-bot/
+backend/workspace/
+*.db
+*.db-shm
+*.db-wal
+runs/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

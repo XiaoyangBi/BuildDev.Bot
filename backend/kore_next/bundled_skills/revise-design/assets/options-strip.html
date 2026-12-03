@@ -1,0 +1,96 @@
+<!-- revise-design option strip · inline visualization fragment (no doctype/html/head/body).
+     Copy to /workspace/viz/revise-options-<n>.html, keep ONE of the three tile sets below
+     (layout / palette / expression), delete the other two, fill the labels, and reference the
+     file with visualize{"path":"/workspace/viz/revise-options-<n>.html"} in the reply. -->
+<div id="revise-options-1" class="ro">
+
+  <!-- ===== LAYOUT tiles: set the wireframe class to the option's layout-type ===== -->
+  <div class="ro-tile">
+    <span class="ro-n">1</span>
+    <div class="ro-vis ro-wf split-asymmetric"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i></div>
+    <div class="ro-l">Split, one lead</div>
+  </div>
+  <div class="ro-tile">
+    <span class="ro-n">2</span>
+    <div class="ro-vis ro-wf centered-minimal"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i></div>
+    <div class="ro-l">One per screen</div>
+  </div>
+  <div class="ro-tile">
+    <span class="ro-n">3</span>
+    <div class="ro-vis ro-wf fullscreen-immersive"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i></div>
+    <div class="ro-l">Full-bleed stage</div>
+  </div>
+
+  <!-- ===== PALETTE tiles: --g ground, --k ink, --a accent, --s secondary ===== -->
+  <!--
+  <div class="ro-tile">
+    <span class="ro-n">1</span>
+    <div class="ro-vis ro-pal" style="--g:#fff1de;--k:#5c3b2e;--a:#c2563c;--s:#f6c9a8"><i class="t"></i><i class="p"></i><i class="q"></i><i class="btn"></i></div>
+    <div class="ro-l">Apricot cream</div>
+  </div>
+  -->
+
+  <!-- ===== EXPRESSION tiles: class x1 (quietest) … x3 (liveliest); data-v is the score ===== -->
+  <!--
+  <div class="ro-tile">
+    <span class="ro-n">1</span>
+    <div class="ro-vis ro-wf strict-grid x1" data-v="0.65"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="tag"></i><i class="badge"></i></div>
+    <div class="ro-l">Simpler · 0.65</div>
+  </div>
+  -->
+</div>
+<style>
+#revise-options-1.ro{display:grid;grid-template-columns:repeat(3,100px);gap:12px;margin:4px 0 2px;font:12.5px/1.35 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;color:var(--foreground,#222)}
+#revise-options-1 .ro-tile{display:grid;gap:7px;justify-items:center;position:relative}
+#revise-options-1 .ro-n{position:absolute;top:5px;left:5px;width:18px;height:18px;border-radius:5px;background:var(--brand-base,#ee5c2a);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;z-index:2}
+#revise-options-1 .ro-l{font-weight:600;text-align:center}
+#revise-options-1 .ro-vis{width:100px;height:133px;box-sizing:border-box;border-radius:12px;border:1px solid var(--border,rgba(0,0,0,.15));position:relative;overflow:hidden;background:var(--background,#fff)}
+/* wireframe blocks: neutral = current text color at low opacity; .a = the lead block (brand wash); .e = primary action (brand orange) */
+#revise-options-1 .ro-wf i{position:absolute;display:block;border-radius:5px;background:currentColor;opacity:.14}
+#revise-options-1 .ro-wf i.a{background:var(--brand-base,#ee5c2a);opacity:.22}
+#revise-options-1 .ro-wf i.e{background:var(--brand-base,#ee5c2a);opacity:1;border-radius:6px}
+#revise-options-1 .ro-wf i.tag,#revise-options-1 .ro-wf i.badge{display:none}
+/* strict-grid: header, 2x2 modules, action */
+#revise-options-1 .strict-grid .a{left:10%;right:10%;top:8%;height:9%}
+#revise-options-1 .strict-grid .b{left:10%;width:38%;top:24%;height:26%}
+#revise-options-1 .strict-grid .c{right:10%;width:38%;top:24%;height:26%}
+#revise-options-1 .strict-grid .d{left:10%;width:38%;top:56%;height:26%}
+#revise-options-1 .strict-grid .e{right:10%;width:38%;top:70%;height:12%}
+/* split-asymmetric: big lead left, rail right */
+#revise-options-1 .split-asymmetric .a{left:10%;width:48%;top:10%;height:62%}
+#revise-options-1 .split-asymmetric .b{right:10%;width:26%;top:10%;height:12%}
+#revise-options-1 .split-asymmetric .c{right:10%;width:26%;top:27%;height:12%}
+#revise-options-1 .split-asymmetric .d{right:10%;width:26%;top:44%;height:12%}
+#revise-options-1 .split-asymmetric .e{left:10%;width:48%;top:78%;height:12%}
+/* centered-minimal: one centered piece, one line, one action */
+#revise-options-1 .centered-minimal .a{left:24%;right:24%;top:14%;height:40%}
+#revise-options-1 .centered-minimal .b{left:30%;right:30%;top:60%;height:6%}
+#revise-options-1 .centered-minimal .c{left:38%;right:38%;top:69%;height:4%}
+#revise-options-1 .centered-minimal .d{display:none}
+#revise-options-1 .centered-minimal .e{left:28%;right:28%;top:80%;height:11%}
+/* fullscreen-immersive: full stage, floating action */
+#revise-options-1 .fullscreen-immersive .a{left:0;right:0;top:0;bottom:0;border-radius:0;opacity:.16}
+#revise-options-1 .fullscreen-immersive .b{left:12%;right:30%;top:66%;height:7%;opacity:.35}
+#revise-options-1 .fullscreen-immersive .c{left:12%;right:45%;top:76%;height:4%;opacity:.3}
+#revise-options-1 .fullscreen-immersive .d{display:none}
+#revise-options-1 .fullscreen-immersive .e{left:12%;width:40%;top:85%;height:10%}
+/* dense-dashboard: rows */
+#revise-options-1 .dense-dashboard .a{left:10%;right:10%;top:8%;height:8%}
+#revise-options-1 .dense-dashboard .b{left:10%;right:10%;top:22%;height:14%}
+#revise-options-1 .dense-dashboard .c{left:10%;right:10%;top:40%;height:14%}
+#revise-options-1 .dense-dashboard .d{left:10%;right:10%;top:58%;height:14%}
+#revise-options-1 .dense-dashboard .e{left:10%;right:10%;top:78%;height:11%}
+/* expression levels */
+#revise-options-1 .x1 i{opacity:.1}#revise-options-1 .x1 i.a{opacity:.14}#revise-options-1 .x1 i.e{opacity:.55}
+#revise-options-1 .x2 i.tag{display:block;left:10%;width:22%;top:88%;height:5%;opacity:.4}
+#revise-options-1 .x3 i.tag{display:block;left:10%;width:22%;top:88%;height:5%;opacity:.5}
+#revise-options-1 .x3 i.badge{display:block;right:6%;top:6%;width:16%;height:9%;border-radius:999px;background:var(--brand-ink,#b93b07);opacity:1}
+#revise-options-1 .x3 .a{opacity:.4}
+/* palette tile: mini page in the option's own colors */
+#revise-options-1 .ro-pal{background:var(--g)}
+#revise-options-1 .ro-pal i{position:absolute;display:block;border-radius:5px}
+#revise-options-1 .ro-pal .t{left:12%;right:24%;top:14%;height:8%;background:var(--k)}
+#revise-options-1 .ro-pal .p{left:12%;right:12%;top:30%;height:36%;background:var(--s)}
+#revise-options-1 .ro-pal .q{left:12%;right:40%;top:72%;height:5%;background:var(--k);opacity:.55}
+#revise-options-1 .ro-pal .btn{left:12%;width:44%;top:83%;height:11%;background:var(--a)}
+</style>
