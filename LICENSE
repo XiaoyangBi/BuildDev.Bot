@@ -20,4 +20,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Excludes the memory system (LICENSES/MEMORY.md) and third-party materials (LICENSES/THIRD-PARTY.md).
+END OF TERMS AND CONDITIONS
+
+BuildDev.Bot license scope
+
+The MIT license above covers original project code and documentation outside
+the memory system. The memory system is licensed for noncommercial use only
+under LICENSES/MEMORY.md. Third-party materials retain their own terms as
+described in LICENSES/THIRD-PARTY.md.
