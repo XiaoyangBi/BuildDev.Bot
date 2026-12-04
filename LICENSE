@@ -1,8 +1,3 @@
-Scope: This grant applies to the original BuildDev.Bot code and its documentation
-outside the memory system. LICENSES/MEMORY.md identifies the material licensed
-separately for noncommercial use. Third-party material remains subject to its
-own terms as described in LICENSES/THIRD-PARTY.md.
-
 MIT License
 
 Copyright (c) 2026 XiaoyangBi
@@ -24,3 +19,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Excludes the memory system (LICENSES/MEMORY.md) and third-party materials (LICENSES/THIRD-PARTY.md).
