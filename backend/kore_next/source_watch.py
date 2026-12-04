@@ -78,7 +78,7 @@ async def poll(db, validate):
         return
     stamp=now()
     until=(datetime.fromisoformat(stamp)+timedelta(minutes=12)).isoformat().replace("+00:00","Z")
-    obs=dict(id=uid(),goal_id=row["id"],key=goal["observation_key"],value=value,source=rule["url"],observed_at=stamp,valid_until=until)
+    obs=dict(id=uid(),goal_id=row["id"],key=goal["observation_key"],value=value,source=rule["url"],observed_at=stamp,valid_until=until,fingerprint=fingerprint)
     async with db.connect() as conn:
         await conn.execute("BEGIN IMMEDIATE")
         updated=await conn.execute("""UPDATE proactive_goals SET data_json=json_set(data_json,'$.poll_at',?,'$.poll_error','', '$.fingerprint',?,'$.acknowledged',coalesce(json_extract(data_json,'$.acknowledged'),?))

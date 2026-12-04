@@ -65,6 +65,8 @@ class TaskService:
         conversation_id: str | None = None,
         run_id: str | None = None,
         status: str = "active",
+        key_facts: list[str] | None = None,
+        connection=None,
     ) -> dict[str, Any]:
         # 任务规格单独记录版本，便于后续判断 Run 绑定的是哪一版目标。
         if status not in TASK_STATUSES:
@@ -92,7 +94,7 @@ class TaskService:
             "constraints": [str(value).strip() for value in (constraints or []) if str(value).strip()],
             "success_criteria": [str(value).strip() for value in (success_criteria or []) if str(value).strip()],
             "state": [],
-            "key_facts": [],
+            "key_facts": list(key_facts or []),
             "steps": normalized_steps,
             "owner_conversation_id": conversation_id,
             "run_ids": [run_id] if run_id else [],
@@ -104,7 +106,8 @@ class TaskService:
             "spec_history": [],
             "spec_bindings": {run_id: 1} if run_id else {},
         }
-        await self.db.execute("INSERT INTO tasks(id,data_json,updated_at) VALUES(?,?,?)", (task["id"], dumps(task), stamp))
+        writer = connection if connection is not None else self.db
+        await writer.execute("INSERT INTO tasks(id,data_json,updated_at) VALUES(?,?,?)", (task["id"], dumps(task), stamp))
         return task
 
     async def update(self, task_id: str, changes: dict[str, Any], *, run_id: str | None = None) -> dict[str, Any]:

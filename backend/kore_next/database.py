@@ -18,6 +18,16 @@ from typing import Any
 
 import aiosqlite
 
+DECISIONS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS proactive_decisions(
+ id TEXT PRIMARY KEY, goal_id TEXT NOT NULL, observation_id TEXT NOT NULL,
+ action TEXT NOT NULL, reason TEXT NOT NULL, data_json TEXT NOT NULL, created_at TEXT NOT NULL,
+ wake_key TEXT NOT NULL DEFAULT 'observation', UNIQUE(goal_id,observation_id,wake_key),
+ FOREIGN KEY(goal_id) REFERENCES proactive_goals(id) ON DELETE CASCADE,
+ FOREIGN KEY(observation_id) REFERENCES proactive_observations(id) ON DELETE CASCADE
+);
+"""
+
 SCHEMA = """
 PRAGMA journal_mode=WAL;
 PRAGMA foreign_keys=ON;
@@ -192,13 +202,7 @@ CREATE TABLE IF NOT EXISTS proactive_observations(
  FOREIGN KEY(goal_id) REFERENCES proactive_goals(id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS idx_proactive_observations_goal ON proactive_observations(goal_id,observed_at);
-CREATE TABLE IF NOT EXISTS proactive_decisions(
- id TEXT PRIMARY KEY, goal_id TEXT NOT NULL, observation_id TEXT NOT NULL,
- action TEXT NOT NULL, reason TEXT NOT NULL, data_json TEXT NOT NULL, created_at TEXT NOT NULL,
- UNIQUE(goal_id,observation_id),
- FOREIGN KEY(goal_id) REFERENCES proactive_goals(id) ON DELETE CASCADE,
- FOREIGN KEY(observation_id) REFERENCES proactive_observations(id) ON DELETE CASCADE
-);
+""" + DECISIONS_SCHEMA + """
 CREATE INDEX IF NOT EXISTS idx_proactive_decisions_goal_created ON proactive_decisions(goal_id,created_at);
 CREATE TABLE IF NOT EXISTS discover_updates(
  job_id TEXT PRIMARY KEY, revision TEXT NOT NULL, chat TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
@@ -213,7 +217,7 @@ CREATE TABLE IF NOT EXISTS github_watch(
 CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL);
 """
 
-SCHEMA_VERSION = 12
+SCHEMA_VERSION = 13
 
 
 class Database:
@@ -237,6 +241,15 @@ class Database:
                     connection.backup(destination)
         async with self.connect() as db:
             await db.executescript(SCHEMA)
+            columns = await (await db.execute("PRAGMA table_info(proactive_decisions)")).fetchall()
+            if "wake_key" not in {column["name"] for column in columns}:
+                await db.execute("BEGIN IMMEDIATE")
+                await db.execute("ALTER TABLE proactive_decisions RENAME TO previous_decisions")
+                await db.execute(DECISIONS_SCHEMA)
+                fields = "id,goal_id,observation_id,action,reason,data_json,created_at"
+                await db.execute(f"INSERT INTO proactive_decisions({fields}) SELECT {fields} FROM previous_decisions")
+                await db.execute("DROP TABLE previous_decisions")
+                await db.execute("CREATE INDEX idx_proactive_decisions_goal_created ON proactive_decisions(goal_id,created_at)")
             if version < 9:
                 await db.execute("""UPDATE session_deliveries SET context_json=json_remove(context_json,'$.data.session_id')
                     WHERE json_extract(context_json,'$.data.session_id') IS NOT NULL AND NOT EXISTS

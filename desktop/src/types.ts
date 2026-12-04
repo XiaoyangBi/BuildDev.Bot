@@ -249,7 +249,15 @@ export interface ProactiveDecision {
   observation_id: string
   action: 'notify' | 'silence'
   action_type: 'reminder' | 'none'
-  requires_approval: false
+  requires_approval: boolean
+  outcome?: 'wait' | 'act' | 'silence'
+  next_check_at?: string | null
+  intervention?: 'none' | 'notify' | 'suggest' | 'ask' | 'create_task'
+  trigger?: {kind: string; parent_decision_id?: string | null; due_at?: string | null}
+  memory?: {title: string; summary: string; revision: number} | null
+  policy?: Pick<ProactiveGoal, 'rule' | 'quiet_hours' | 'timezone' | 'cooldown_minutes' | 'max_per_day'> & {grace_minutes?: number}
+  task_id?: string
+  conversation_id?: string
   reason: string
   message: string
   detail: string
@@ -266,7 +274,8 @@ export interface ProactiveGoal {
   quiet_hours: { start: string; end: string }
   cooldown_minutes: number
   max_per_day: number
-  notification_mode: 'read_only_reminder'
+  notification_mode: 'read_only_reminder' | 'ask' | 'create_task'
+  pending_check?: {due_at: string}
   status: 'active' | 'paused' | 'stopped'
   watch?:{url:string;field:string;condition:string;target:string}
   poll_error?:string

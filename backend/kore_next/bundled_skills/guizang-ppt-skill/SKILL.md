@@ -6,6 +6,8 @@ description_en: "Create a swipeable HTML presentation with Guizang templates"
 
 # guizang-ppt-skill
 
+Based on Guizang PPT Skill by op7418. BuildDev.Bot adapted the skill entry point and bundled a selection of templates and references in 2026. See [LICENSE](LICENSE).
+
 先确定听众、结论、篇幅和演讲场景。按主题选择随附的杂志或瑞士风格模板，复制到工作区并替换样例内容。一页一个论点，保留署名、键盘翻页和讲者视图；用随附检查清单验证排版、讲者备注与资源加载。
 
 

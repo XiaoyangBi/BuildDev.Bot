@@ -1,6 +1,6 @@
 # BuildDev.Bot 使用手册
 
-[返回项目首页](../README.md)
+[返回项目首页](../README.zh-CN.md)
 
 文中的命令从仓库根目录开始执行。
 

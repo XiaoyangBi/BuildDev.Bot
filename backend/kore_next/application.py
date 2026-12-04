@@ -125,7 +125,7 @@ class Application:
         self.privacy_tick = asyncio.Lock()
         self.rpc_inflight = 0
         self.news = DiscoverNews(self.db, self.memory_service.profile)
-        self.proactive_service = ProactiveService(self.db)
+        self.proactive_service = ProactiveService(self.db, deliver=self.session_work.deliver)
         self.task_service = TaskService(self.db)
         self.wiki_service = WikiService(self.db, self.settings.workspace_dir)
         self.evidence = EvidenceStore(self.db)
@@ -3139,6 +3139,10 @@ class Application:
                 quiet_hours_end=str(params.get("quiet_hours_end") or "08:00"),
                 cooldown_minutes=int(params.get("cooldown_minutes", 1440)),
                 max_per_day=int(params.get("max_per_day", 1)),
+                grace_minutes=int(params.get("grace_minutes", 0)),
+                intervention=str(params.get("intervention") or "notify"),
+                followup=str(params.get("followup") or ""),
+                memory_id=params.get("memory_id") or None,
             )
             return {"goal": goal}
         except (TypeError, ValueError) as exc:
@@ -3452,12 +3456,7 @@ class Application:
     async def _announce_decisions(self, decisions):
         for decision in decisions:
             if decision["action"] == "notify":
-                obs = decision.get("observation",{})
-                body = decision["message"] + "\n" + str(obs.get("source") or "") + "\n要调整目标，还是继续观察？"
-                cid=decision.get("conversation_id") or MAIN_SESSION
-                await self.session_work.receive(dict(key="monitor:"+decision["id"],session_id=cid,
-                    content=body,display_message=body[:1000],message_context={"version":1,"kind":"monitor_alert",
-                    "data":{"goal_id":decision["goal_id"],"name":decision["goal_title"],"valid_until":obs.get("valid_until")}}))
+                cid = decision.get("conversation_id") or MAIN_SESSION
                 await self.broadcast("conversation.updated",{"conversation_id":cid})
                 await self.broadcast("proactive.alert", decision)
             elif decision["reason"] == "target_met":
@@ -3657,7 +3656,8 @@ class Application:
             kind=rule["condition"]
             return await self.proactive_service.create_goal(title=str(required(arguments,"title")),observation_key="value",
                 operator={"below":"lt","above":"gt"}.get(kind,"eq"),target=float(rule["target"]) if kind in ("below","above") else 1,
-                unit=str(arguments.get("unit","")),watch=rule,conversation_id=conversation_id)
+                unit=str(arguments.get("unit","")),watch=rule,conversation_id=conversation_id,
+                grace_minutes=int(arguments.get("grace_minutes",0)))
         if name=="watch_list":
             items=(await self.proactive_service.list())["goals"]
             return {"goals":[g for g in items if conversation_id==MAIN_SESSION or g.get("conversation_id")==conversation_id]}

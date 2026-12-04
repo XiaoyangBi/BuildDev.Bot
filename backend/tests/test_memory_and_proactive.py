@@ -275,3 +275,137 @@ async def test_proactive_cooldown_and_daily_limit_are_persisted(database: Databa
     assert first_limited["action"] == "notify"
     assert second_limited["action"] == "silence"
     assert second_limited["reason"] == "daily_limit"
+
+def metric_options(**kwargs):
+    return dict(title="Build queue", observation_key="queue", operator="lte", target=5,
+                timezone="UTC", quiet_hours_start="00:00", quiet_hours_end="00:00",
+                grace_minutes=10, **kwargs)
+
+
+@pytest.mark.parametrize("mode", ["notify", "suggest", "ask", "create_task"])
+@async_test
+async def test_due_check_delivers_once_after_restart(database, mode):
+    from kore_next.session_work import SessionWork
+    from kore_next.util import loads
+
+    sessions = SessionWork(database, database.path.parent)
+    service = ProactiveService(database, deliver=sessions.deliver)
+    goal = await service.create_goal(**metric_options(intervention=mode, followup="Inspect the oldest build"))
+    obs = await service.record_observation(goal_id=goal["id"], value=9, source="build-queue")
+    t = datetime.now(UTC)
+    first, = await service.evaluate_pending(at=t)
+    assert first["outcome"] == "wait"
+    assert first["next_check_at"] == (t + timedelta(minutes=10)).isoformat().replace("+00:00", "Z")
+    service = ProactiveService(database, deliver=sessions.deliver)
+    assert not await service.evaluate_pending(at=t + timedelta(minutes=9))
+    results = await asyncio.gather(*(service.evaluate_pending(at=t + timedelta(minutes=10)) for _ in range(2)))
+    decision, = [d for result in results for d in result]
+    assert decision["trigger"]["parent_decision_id"] == first["id"]
+    assert decision["outcome"] == "act" and decision["intervention"] == mode
+    assert decision["observation"] == obs and decision["policy"]["rule"] == goal["rule"]
+    delivered, = await database.fetchall("SELECT context_json FROM session_deliveries")
+    assert loads(delivered[0], {})["data"]["decision_id"] == decision["id"]
+    tasks = await database.fetchall("SELECT data_json FROM tasks")
+    if mode in {"ask", "create_task"}:
+        task, = [loads(row[0], {}) for row in tasks]
+        assert task["id"] == decision["task_id"]
+        assert decision["id"] in task["key_facts"][0] and obs["source"] in task["key_facts"][0]
+        assert task["status"] == ("pending" if mode == "ask" else "active")
+    else:
+        assert not tasks
+
+
+@pytest.mark.parametrize("change", ["recovery", "expiry", "pause", "memory"])
+@async_test
+async def test_deferred_goal_revalidates_evidence_and_authority(database, change):
+    memories = MemoryService(database)
+    fact = await memories.create(title="Watch my builds", summary="During the migration", content="I own this queue.")
+    checks = dict.fromkeys(("relevance", "source", "applicability", "sensitive_information", "prompt_injection"), True)
+    await memories.approve(fact["id"], reviewer="test", checks=checks)
+    service = ProactiveService(database)
+    goal = await service.create_goal(**metric_options(intervention="create_task", followup="Investigate", memory_id=fact["id"]))
+    await service.record_observation(goal_id=goal["id"], value=9, source="queue", valid_for_minutes=1 if change=="expiry" else 60)
+    t = datetime.now(UTC)
+    original, = await service.evaluate_pending(at=t)
+    assert original["memory"]["title"] == fact["title"]
+    if change == "recovery":
+        await service.record_observation(goal_id=goal["id"], value=3, source="queue")
+    if change == "pause":
+        await service.set_goal_status(goal["id"], "paused")
+        await service.set_goal_status(goal["id"], "active")
+    if change == "memory":
+        await memories.archive(fact["id"])
+    decisions = await service.evaluate_pending(at=t + timedelta(minutes=11))
+    if change == "pause":
+        assert not decisions
+    else:
+        assert [d["reason"] for d in decisions] == [{"recovery":"target_met","expiry":"stale_observation","memory":"memory_changed"}[change]]
+    assert not (await service.list())["goals"][0].get("pending_check")
+    assert not await database.fetchall("SELECT id FROM tasks")
+
+
+@async_test
+async def test_watch_rechecks_with_new_source_evidence(database, monkeypatch):
+    from kore_next import proactive
+
+    service = ProactiveService(database)
+    rule = dict(condition="above", target="5", url="https://example.org/status", field="depth")
+    options = metric_options(watch=rule)
+    options["operator"] = "gt"
+    goal = await service.create_goal(**options)
+    t = datetime.now(UTC)
+    def clock(offset):
+        instant = t + timedelta(minutes=offset)
+        monkeypatch.setattr(proactive, "now", lambda: instant.isoformat().replace("+00:00","Z"))
+        return instant
+
+    clock(0)
+    await service.record_observation(goal_id=goal["id"], value=9, source=rule["url"])
+    first, = await service.evaluate_pending(at=t)
+    assert not await service.evaluate_pending(at=clock(10))
+    await service.record_observation(goal_id=goal["id"], value=8, source=rule["url"])
+    decision, = await service.evaluate_pending(at=clock(11))
+    assert decision["outcome"] == "act" and decision["observation"]["value"] == 8
+    assert decision["trigger"]["parent_decision_id"] == first["id"]
+
+@async_test
+async def test_v12_decisions_survive_recheck_migration(database):
+    import sqlite3
+    from contextlib import closing
+
+    service = ProactiveService(database)
+    options = metric_options()
+    options["grace_minutes"] = 0
+    goal = await service.create_goal(**options)
+    await service.record_observation(goal_id=goal["id"], value=9, source="builds")
+    original, = await service.evaluate_pending()
+    with closing(sqlite3.connect(database.path)) as connection:
+        connection.executescript("""
+            CREATE TABLE v12(id TEXT PRIMARY KEY, goal_id TEXT NOT NULL, observation_id TEXT NOT NULL,
+                action TEXT NOT NULL, reason TEXT NOT NULL, data_json TEXT NOT NULL, created_at TEXT NOT NULL,
+                UNIQUE(goal_id,observation_id), FOREIGN KEY(goal_id) REFERENCES proactive_goals(id) ON DELETE CASCADE,
+                FOREIGN KEY(observation_id) REFERENCES proactive_observations(id) ON DELETE CASCADE);
+            INSERT INTO v12 SELECT id,goal_id,observation_id,action,reason,data_json,created_at FROM proactive_decisions;
+            DROP TABLE proactive_decisions;
+            ALTER TABLE v12 RENAME TO proactive_decisions;
+            PRAGMA user_version=12;
+        """)
+    await database.initialize()
+    await database.initialize()
+    assert not await service.evaluate_pending()
+    assert (await service.list())["decisions"] == [original]
+    assert (await database.fetchone("SELECT wake_key FROM proactive_decisions"))[0] == "observation"
+
+@async_test
+async def test_quiet_hours_recheck_during_repeated_hour(database, monkeypatch):
+    from kore_next import proactive
+
+    t = datetime(2026, 11, 1, 6, 15, tzinfo=UTC)  # Second 01:15 in New York.
+    monkeypatch.setattr(proactive, "now", lambda: t.isoformat())
+    service = ProactiveService(database)
+    goal = await service.create_goal(title="Queue", observation_key="depth", operator="lte", target=1,
+        timezone="America/New_York", quiet_hours_start="00:00", quiet_hours_end="01:30")
+    await service.record_observation(goal_id=goal["id"], value=5, source="queue")
+    decision, = await service.evaluate_pending(at=t)
+    assert decision["next_check_at"] == "2026-11-01T06:30:00Z"
+    assert not await service.evaluate_pending(at=t)

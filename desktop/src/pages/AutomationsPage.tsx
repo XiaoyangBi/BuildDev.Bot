@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 @tanstack/react-query、../rpc、../ConfirmDialog 与 ../components/Primitives
- * [OUTPUT]: 导出 AutomationsPage；定时执行与只读目标提醒分区展示
+ * [OUTPUT]: 导出 AutomationsPage；展示定时执行、目标提醒与复查决策
  * [POS]: desktop/src/pages 的自动化调度页面；由 App.tsx 路由挂载
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -125,7 +125,7 @@ export function AutomationsPage({targetGoal,openChat}:{targetGoal?:Attention;ope
       )}
       <TaskSpecifications/>
       <details open={showGoals} onToggle={e => setShowGoals(e.currentTarget.open)}>
-        <summary>{ui("数值目标与只读提醒", "Metric goals and alerts")}</summary>
+        <summary>{ui("数值目标与提醒", "Metric goals and alerts")}</summary>
         {showGoals && <ProactiveGoalsPanel target={targetGoal} openChat={openChat}/>}
       </details>
     </Page>

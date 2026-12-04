@@ -349,6 +349,7 @@ TOOLS.extend(
             "ref":{"type":"string"},"value":{"type":"string"},"purpose":{"type":"string","description":"Explain the exact destination or visible control and intended effect."}},["action","purpose"]),
         _definition("watch_create","Monitor an authorized public HTTPS source every five minutes. Use a numeric JSON field for prices, text for restock, or track changes.",{
             "title":{"type":"string"},"url":{"type":"string"},"condition":{"type":"string","enum":["below","above","contains","changed"]},
+            "grace_minutes":{"type":"integer","minimum":0,"maximum":10080,"description":"Wait this long before rechecking if the user requests a delay."},
             "field":{"type":"string","description":"Dot-separated JSON field, required for numeric rules"},"target":{"type":"string"},"unit":{"type":"string"}},["title","url","condition"]),
         _definition("watch_list","List authorized monitors and their latest observations.",{}),
         _definition("watch_stop","Stop a monitor at the user's request.",{"goal_id":{"type":"string"}},["goal_id"]),

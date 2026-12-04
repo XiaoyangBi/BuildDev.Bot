@@ -97,7 +97,7 @@ function useHostEvents(onInline:(item:Attention)=>void, onOpen:(item:Attention)=
         resolve('question/' + q.id)
       }),
       rpc.on('proactive.alert', d => {
-        invalidate('proactive','discover')
+        invalidate('proactive','discover','tasks','task-specs')
         if (d.goal_id) deliver({kind:'goal',id:d.goal_id,revision:d.id,title:d.goal_title,body:d.message})
       }),
       rpc.on('proactive.resolved', d => {invalidate('proactive','discover'); resolve('goal/' + d.goal_id)}),

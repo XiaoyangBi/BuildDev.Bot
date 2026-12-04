@@ -992,3 +992,30 @@ def test_memory_review_and_download_receipts(workspace_url, tmp_path):
         note = page.locator(".toast-detail").filter(has_text=long_name)
         expect(note).to_have_text(long_name)
         assert note.evaluate("el => el.scrollWidth > el.clientWidth && getComputedStyle(el).textOverflow === 'ellipsis'")
+
+def test_goal_intervention_reaches_approval_in_chat(workspace_url):
+    from playwright.sync_api import expect, sync_playwright
+
+    with sync_playwright() as pw, pw.chromium.launch(channel="chrome") as browser:
+        page = browser.new_page(viewport={"width": 1280, "height": 860})
+        page.goto(workspace_url)
+        page.get_by_role("button", name="工作台", exact=True).click()
+        page.get_by_text("数值目标与提醒", exact=True).click()
+        page.get_by_role("button", name="创建目标", exact=True).click()
+        page.get_by_label("目标名称").fill("构建队列")
+        page.get_by_label("观测键").fill("queue")
+        page.get_by_label("目标条件").select_option("lte")
+        page.get_by_label("目标值", exact=True).fill("5")
+        page.get_by_label("静默开始").fill("00:00")
+        page.get_by_label("静默结束").fill("00:00")
+        page.get_by_label("触发后").select_option("ask")
+        page.get_by_label("跟进事项").fill("检查等待时间最长的构建")
+        page.get_by_role("button", name="保存目标").click()
+        page.get_by_label("当前值").fill("12")
+        page.get_by_label("来源", exact=True).fill("CI queue")
+        page.get_by_role("button", name="记录并评估").click()
+        page.get_by_text("判断依据", exact=True).click()
+        expect(page.locator(".proactive-decision details")).to_contain_text("CI queue")
+        page.get_by_role("button", name="打开任务所在对话").click()
+        expect(page.locator(".plan-decision")).to_contain_text("检查等待时间最长的构建")
+        expect(page.locator(".plan-decision footer button")).to_have_count(2)

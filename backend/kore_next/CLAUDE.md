@@ -49,7 +49,7 @@ memory.py: MemoryService 编排候选审核、版本修订、归档、召回审�
 memory_profile.py: 校验写入事实可回读。摘要按日期选取有效事实，轮流给三个主题分配字符。观察与假设不注入。
 memory_store.py: MemoryMarkdownStore 以 Markdown 加 front matter 作记忆真相源，SQLite 为可重建投影
 memory_search.py: EmbeddingAdapter 协议与 OpenAI 兼容实现，MemorySearch 合并 FTS/向量排名并报告命中来源
-proactive.py: ProactiveService 持久化数值目标和带时效观测，按确定性规则记录提醒或静默决策
+proactive.py: ProactiveService 持久化数值目标和带时效观测，按目标规则与约定快照决定静默、复查或介入，并原子保存决策与投递
 wiki.py: 每步根据对话与执行轨迹检索已审核且当前有效的条目，并保留命中来源。 WikiService 与 scan_knowledge 以不可变版本保存项目知识。审核后进入检索，并扫描敏感信息与提示注入
 tasks.py: TaskService 持久化任务目标、步骤与规格版本，支持跨轮次执行与恢复
 skill_learning.py: SkillLearningService 从重复成功的工具轨迹提炼 Skill 候选，候选需人工审核

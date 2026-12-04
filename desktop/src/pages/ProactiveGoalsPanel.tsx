@@ -1,7 +1,7 @@
 import type { Attention } from '../../shared/attention'
 /**
  * [INPUT]: 依赖 Host 的 proactive RPC、React Query 与记忆页 UI 原语
- * [OUTPUT]: 导出 ProactiveGoalsPanel，管理持久目标、观测有效期与只读提醒策略
+ * [OUTPUT]: 导出 ProactiveGoalsPanel，管理目标、复查时间、介入策略和决策依据
  * [POS]: 记忆页的主动目标工作区；用户提供带来源观测，Host 只按确定性规则提醒
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -28,13 +28,25 @@ const operators = () => [
 ] as const
 
 const decisionLabels = (): Record<string, string> => ({
-  gap_detected: ui("触发只读提醒", "Alert triggered"),
+  gap_detected: ui("达到介入条件", "Intervention threshold reached"),
+  grace_period: ui("等待指标恢复", "Giving the metric time to recover"),
+  memory_changed: ui("依据的约定已变更", "Linked memory changed"),
+  already_notified: ui("本轮已提醒", "Already alerted"),
+  awaiting_source: ui("等待读取最新来源", "Waiting for a fresh reading"),
+  superseded: ui("已有更新的观测", "Newer reading available"),
   target_met: ui("目标已满足", "Goal met"),
   stale_observation: ui("观测已过期", "Observation expired"),
   quiet_hours: ui("处于静默时段", "Quiet hours"),
   daily_limit: ui("达到每日上限", "Daily limit reached"),
   cooldown: ui("仍在冷却期", "Cooldown active"),
   invalid_notification_policy: ui("提醒策略无效", "Invalid notification policy"),
+})
+
+const interventions = () => ({
+  notify: ui("发提醒", "Notify me"),
+  suggest: ui("建议下一步", "Suggest a next step"),
+  ask: ui("提交计划，等我确认", "Draft a plan for my approval"),
+  create_task: ui("直接创建本地待办", "Create a local task"),
 })
 
 function goalRule(goal: ProactiveGoal): string {
@@ -62,6 +74,7 @@ export function ProactiveGoalsPanel({target,openChat}:{target?:Attention;openCha
       target: Number(form.target),
       cooldown_minutes: Number(form.cooldown_minutes),
       max_per_day: Number(form.max_per_day),
+      grace_minutes: Number(form.grace_minutes),
     }),
     onSuccess: () => {
       setOpen(false)
@@ -74,7 +87,7 @@ export function ProactiveGoalsPanel({target,openChat}:{target?:Attention;openCha
       <div className="memory-import-heading">
         <div>
           <h2>{ui("目标提醒", "Goal alerts")}</h2>
-          <p>{ui("持久目标只在新鲜观测违反规则时提醒，不会替你执行操作。", "Get alerts when fresh observations fall outside your rules. No actions run.")}</p>
+          <p>{ui("设置值得跟进的变化，以及希望助手帮到哪一步。", "Choose which changes deserve attention and how to follow up.")}</p>
         </div>
         <button aria-label={ui("创建目标", "Create goal")} onClick={() => setOpen(value => !value)}>
           <Plus size={16} />
@@ -82,7 +95,7 @@ export function ProactiveGoalsPanel({target,openChat}:{target?:Attention;openCha
       </div>
       <div className="proactive-safety">
         <ShieldCheck size={15} />
-        {ui("只读提醒 · 每目标有冷却与每日上限 · 静默时段内不推送", "Read-only alerts respect cooldowns, daily limits and quiet hours.")}
+        {ui("静默时段、冷却时间和每日上限适用于每个目标。", "Every goal respects quiet hours, cooldowns and a daily limit.")}
       </div>
       {open && <GoalForm close={() => setOpen(false)} submit={form => create.mutate(form)} />}
       {create.error && <ErrorBox error={create.error} />}
@@ -106,10 +119,20 @@ export function ProactiveGoalsPanel({target,openChat}:{target?:Attention;openCha
           <h3>{ui("最近决策", "Recent decisions")}</h3>
           {query.data?.decisions.slice(0, 8).map(decision => (
             <article key={decision.id} className={`proactive-decision ${decision.action}`}>
-              <span>{decision.action === 'notify' ? ui("提醒", "Alert") : ui("静默", "Silent")}</span>
+              <span>{decision.outcome === 'wait' ? ui('稍后复查','Recheck later') : decision.action === 'notify' ? ui("提醒", "Alert") : ui("静默", "Silent")}</span>
               <div>
                 <strong>{decision.goal_title} · {decisionLabels()[decision.reason] || decision.reason}</strong>
                 <small>{decision.message} · {new Date(decision.created_at).toLocaleString()}</small>
+                {decision.trigger && <details>
+                  <summary>{ui('判断依据', 'Decision details')}</summary>
+                  <small>{decision.trigger.kind === 'scheduled_recheck' ? ui('定时复查', 'Scheduled recheck') : ui('新观测', 'New reading')} · {decision.observation.source} · {new Date(decision.observation.observed_at).toLocaleString()}</small>
+                  <small>{decision.detail} · {ui('有效至', 'Valid until')} {new Date(decision.observation.valid_until).toLocaleString()}</small>
+                  {decision.policy && <small>{ui('静默时间', 'Quiet hours')} {decision.policy.quiet_hours.start}–{decision.policy.quiet_hours.end} ({decision.policy.timezone}) · {ui('冷却分钟', 'Cooldown, minutes')} {decision.policy.cooldown_minutes} · {ui('每日上限', 'Daily limit')} {decision.policy.max_per_day}</small>}
+                  <small>{decision.memory ? `${ui('依据的记忆', 'Memory used')} · ${decision.memory.title} (v${decision.memory.revision}) · ${decision.memory.summary}` : ui('本次未使用记忆', 'No memory used for this decision')}</small>
+                  {decision.next_check_at && <small>{ui('下次复查', 'Next check')} · {new Date(decision.next_check_at).toLocaleString()}</small>}
+                  {decision.intervention && decision.intervention !== 'none' && <small>{interventions()[decision.intervention]}</small>}
+                  {decision.task_id && decision.conversation_id && <button onClick={() => openChat(decision.conversation_id!)}>{ui('打开任务所在对话', 'Open task in chat')}</button>}
+                </details>}
               </div>
             </article>
           ))}
@@ -130,9 +153,18 @@ interface GoalForm {
   quiet_hours_end: string
   cooldown_minutes: string
   max_per_day: string
+  grace_minutes: string
+  intervention: keyof ReturnType<typeof interventions>
+  memory_id: string
+  followup: string
 }
 
 function GoalForm({ close, submit }: { close(): void; submit(form: GoalForm): void }) {
+  const memories = useQuery({
+    queryKey: ['memory'],
+    queryFn: () => rpc.call<{active: {id: string; title: string; review?: object; scope_key?: string}[]}>('memory.list', {}),
+  })
+  const eligible = memories.data?.active.filter(item => item.review && !item.scope_key) ?? []
   const [form, setForm] = useState<GoalForm>({
     title: '',
     observation_key: '',
@@ -144,6 +176,10 @@ function GoalForm({ close, submit }: { close(): void; submit(form: GoalForm): vo
     quiet_hours_end: '08:00',
     cooldown_minutes: '1440',
     max_per_day: '1',
+    grace_minutes: '0',
+    intervention: 'notify',
+    memory_id: '',
+    followup: '',
   })
   const update = (key: keyof GoalForm, value: string) => setForm(current => ({ ...current, [key]: value }))
   return (
@@ -176,7 +212,17 @@ function GoalForm({ close, submit }: { close(): void; submit(form: GoalForm): vo
         <label>{ui("提醒冷却（分钟）", "Cooldown (minutes)")}<input type="number" min="15" max="10080" value={form.cooldown_minutes} onChange={event => update('cooldown_minutes', event.target.value)} required /></label>
         <label>{ui("每日提醒上限", "Daily limit")}<input type="number" min="1" max="5" value={form.max_per_day} onChange={event => update('max_per_day', event.target.value)} required /></label>
       </div>
-      <p className="field-note">{ui("有效观测之外不会触发提醒；目前不执行 Agent、文件或网络操作。", "Only valid observations can trigger alerts. No agent, file or network actions run.")}</p>
+      <div className="proactive-form-row">
+        <label>{ui('介入前等待（分钟）', 'Wait before acting (minutes)')}<input type="number" min="0" max="10080" required value={form.grace_minutes} onChange={e => update('grace_minutes', e.target.value)} /></label>
+        <label>{ui('触发后', 'When triggered')}<select value={form.intervention} onChange={e => update('intervention', e.target.value)}>
+          {Object.entries(interventions()).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+        </select></label>
+      </div>
+      {form.intervention !== 'notify' && <label>{ui('跟进事项', 'Follow-up')}<input required maxLength={400} value={form.followup} onChange={e => update('followup', e.target.value)} /></label>}
+      {eligible.length > 0 && <label>{ui('依据的全局约定', 'Linked global memory')}<select value={form.memory_id} onChange={e => update('memory_id', e.target.value)}>
+        <option value="">{ui('不关联记忆', 'No linked memory')}</option>
+        {eligible.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+      </select></label>}
       <div className="card-actions">
         <button type="button" onClick={close}>{ui("返回", "Back")}</button>
         <button className="primary" type="submit">{ui("保存目标", "Save goal")}</button>
@@ -224,6 +270,7 @@ function GoalCard({ goal,openChat }: { goal: ProactiveGoal;openChat(id:string):v
         <span>{ui("静默", "Silent")} {goal.quiet_hours.start}–{goal.quiet_hours.end} · {goal.timezone}</span>
         <span>{ui("冷却", "Cooldown")} {goal.cooldown_minutes} {ui("分钟 · 每日最多", "minutes · daily limit")} {goal.max_per_day} {ui("次", "times")}</span>
       </div>
+      {goal.status === 'active' && goal.pending_check && <p>{ui('下次复查', 'Next check')} · {new Date(goal.pending_check.due_at).toLocaleString()}</p>}
       {goal.latest_observation && (
         <div className="proactive-observation">
           <strong>{ui("最近观测：", "Latest observation:")}{goal.latest_observation.value}{goal.rule.unit ? ` ${goal.rule.unit}` : ''}</strong>
