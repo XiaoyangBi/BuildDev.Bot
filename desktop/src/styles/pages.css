@@ -418,9 +418,34 @@
   color: var(--muted);
 }
 
+.fact-line {
+  overflow-wrap: anywhere;
+}
+
 .fact-text {
   font-size: 12.5px;
   line-height: 1.5;
+}
+
+.fact-line .fact-forget {
+  display: inline-block;
+  vertical-align: baseline;
+  min-height: 0;
+  height: auto;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.fact-line .fact-forget:hover, .fact-line .fact-forget:focus-visible {
+  color: var(--ink);
 }
 
 .fact-meta {

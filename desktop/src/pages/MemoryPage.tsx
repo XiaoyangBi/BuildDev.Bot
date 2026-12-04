@@ -270,8 +270,10 @@ function StructuredProfilePanel() {
                   {sections.map((section: any) =>
                     section.facts?.map((fact: any) => (
                       <li key={fact.id} className={fact.status}>
-                        <span className="fact-text">{fact.text}</span>
-                        <button onClick={()=>openForget(fact.text)}>{ui('遗忘…','Forget…')}</button>
+                        <div className="fact-line">
+                          <span className="fact-text">{fact.text}</span>{' '}
+                          <button type="button" className="fact-forget" onClick={()=>openForget(fact.text)}>{ui('遗忘…','Forget…')}</button>
+                        </div>
                         <span className="fact-meta">
                           {fact.date} · {fact.source} · {fact.status}
                         </span>
