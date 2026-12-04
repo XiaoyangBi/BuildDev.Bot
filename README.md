@@ -20,17 +20,34 @@ Drop a failing test log into chat and ask BuildDev.Bot to find the first failure
 
 ## Inside the workspace
 
-**1. Start with the evidence.** Paste an image alongside a test log. Both attachments appear in the composer so you can check what you are sending.
+The screenshots below were captured in a local workspace with sample data.
 
-![A screenshot thumbnail and a test log attached to one draft message](docs/images/attachments.png)
+**Follow a failing test.** Paste a screenshot and a log into one message. Expand the source beneath the answer to inspect the timestamps that led the agent to a time-zone mismatch. [See the attachment composer](docs/images/attachments.png)
 
-**2. Inspect the answer.** Here the agent traced a failed assertion to a time-zone difference. Expand the tool result under the reply to read the log it used.
+![A chat tracing a failed assertion to the timestamps in a test log](docs/images/workspace.png)
 
-![Chat showing the failing assertion, the explanation and its source log](docs/images/workspace.png)
+**Inspect a model step.** Open a run to see how much of its input came from conversation history, tool results, system instructions and tool definitions. Select another step to compare the estimates.
 
-**3. Open the result.** A badminton session tracker delivered in chat opens as an interactive Mini App. Try the form, request a change, or download the source.
+![The run inspector showing two model steps and an estimated token breakdown](docs/images/run-context.png)
 
-![Badminton tracker running inside the Mini App viewer, with session totals and an entry form](docs/images/mini-app.png)
+**Try the deliverable.** Open the bug board in the Mini App viewer, add an issue, move it to another status or filter the board. The example uses the same four-file package as a `/demo` delivery.
+
+![A working Mini App with open, in-progress and resolved bugs and a status filter](docs/images/demo-bug-board.png)
+
+**Review what the agent remembers.** The profile keeps preferences and project facts with their sources. A proposed convention appears separately for review before it can guide another answer.
+
+![A sample developer profile showing preferences and a current project](docs/images/memory-profile.png)
+
+<details>
+<summary>See the memory review checklist</summary>
+
+![A proposed testing convention with one of five review checks complete](docs/images/memory-review.png)
+
+</details>
+
+**Take a coffee break.** Click the Dirty coffee companion for a 15-minute focus timer. The pet opens and closes with the desktop workspace.
+
+![The desktop coffee companion with its 15-minute focus button](docs/images/coffee-focus.png)
 
 ## Quickstart
 
@@ -45,6 +62,10 @@ Open **Settings**, choose a model, and enter its API key. To try the browser wor
 ## Goal alerts
 
 Set a metric, a target and quiet hours under **Workspace → Metric goals and alerts**. Each reading has a source and an expiry time. A goal can stay silent, schedule another check, or send an alert. The decision history shows what woke it, the evidence and policy it used, and when it plans to check again. For example, give a build queue ten minutes to recover. If the queue clears, the check ends quietly. If it stays over the limit, the goal can suggest your chosen next step, prepare a plan for approval, or create a local task when you authorized that at setup. You can link a reviewed global memory as a condition. Changing or archiving that memory stops intervention based on the old agreement. The local Host must be running to poll or deliver alerts.
+
+[Walk through the build-queue example (Chinese)](docs/guide.md#目标提醒)
+
+![A real decision trace showing the build queue reading and the scheduled recheck](docs/images/goal-recheck.png)
 
 ## Evaluation
 
